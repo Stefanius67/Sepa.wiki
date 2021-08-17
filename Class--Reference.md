@@ -23,7 +23,7 @@
 |---    |---          |
 | [SepaCntryValidationAT](./Class-SepaCntryValidationAT) | Validation class for austrian IBAN and CI|
 | [SepaCntryValidationBE](./Class-SepaCntryValidationBE) | Validation class for belgian IBAN and CI|
-| [SepaCntryValidationBase](./Class-SepaCntryValidationBase) | Base class for country specific validation for IBAN, BIC and CI|
+| [SepaCntryValidationBase](./Class-SepaCntryValidationBase) | Base class for country specific validation for IBAN, BIC and CI.|
 | [SepaCntryValidationCH](./Class-SepaCntryValidationCH) | Validation class for swiss IBAN and CI|
 | [SepaCntryValidationDE](./Class-SepaCntryValidationDE) | Validation class for german IBAN and CI|
 | [SepaCntryValidationEE](./Class-SepaCntryValidationEE) | Validation class for estonian IBAN and CI|

@@ -4,7 +4,7 @@ Implements:    **\SKien\Sepa\CntryValidation\SepaCntryValidation**
 
 ---
 
-**Base class for country specific validation for IBAN, BIC and CI**
+**Base class for country specific validation for IBAN, BIC and CI.**
 
 Needed methods to calculate checksum and check the format of
 the values.
@@ -23,11 +23,7 @@ order to map this rule.
 
 
 **See Also:**
-- [class
-
-#### History:
-- *2020-05-21*   initial version.
-- *2020-07-22*   added missing PHP 7.4 type hints / docBlock changes](Class-SepaCntryValidationBE)
+- [class](Class-SepaCntryValidationBE)
 
 
 
@@ -127,11 +123,11 @@ NOTE: the CBC is not taken into account when calculating the checksum!
 
 **Return Type:** *int*
 
-OK ( 0 ) or errorcode
-Sepa::ERR_CI_INVALID_CNTRY      invalid country code.
-Sepa::ERR_CI_INVALID_LENGTH     invalid length.
-Sepa::ERR_CI_INVALID_SIGN       CI contains invalid sign(s).
-Sepa::ERR_CI_CHECKSUM           wrong checksum.
+OK ( 0 ) or errorcode<ul>
+<li><b> Sepa::ERR_CI_INVALID_CNTRY   </b>  invalid country code </li>
+<li><b> Sepa::ERR_CI_INVALID_LENGTH  </b>  invalid length </li>
+<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  C contains invalid sign(s) </li>
+<li><b> Sepa::ERR_CI_CHECKSUM        </b>  wrong checksum </li></ul>
 
 **See Also:**
 - <a target="_blank" href="https://www.sepaforcorporates.com/sepa-direct-debits/sepa-creditor-identifier/">https://www.sepaforcorporates.com/sepa-direct-debits/sepa-creditor-identifier/</a> 
@@ -159,11 +155,11 @@ public SepaCntryValidationBase::validateIBAN(string $strIBAN) : int
 
 **Return Type:** *int*
 
-OK ( 0 ) or errorcode
-Sepa::ERR_IBAN_INVALID_CNTRY    invalid country code
-Sepa::ERR_IBAN_INVALID_LENGTH   invalid length
-Sepa::ERR_IBAN_INVALID_SIGN     IBAN contains invalid sign(s)
-Sepa::ERR_IBAN_CHECKSUM         wrong checksum
+OK ( 0 ) or errorcode <ul>
+<li><b> Sepa::ERR_IBAN_INVALID_CNTRY   </b>  invalid country code </li>
+<li><b> Sepa::ERR_IBAN_INVALID_LENGTH  </b>  invalid length </li>
+<li><b> Sepa::ERR_IBAN_INVALID_SIGN    </b>  IBAN contains invalid sign(s) </li>
+<li><b> Sepa::ERR_IBAN_CHECKSUM        </b>  wrong checksum </li></ul>
 
 **See Also:**
 - <a target="_blank" href="https://www.ecbs.org/iban.htm">https://www.ecbs.org/iban.htm</a> 
