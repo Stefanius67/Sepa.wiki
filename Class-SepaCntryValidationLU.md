@@ -7,26 +7,32 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 **Validation class for luxembourgian IBAN and CI.**
 
 <h4> Valid testvalues </h4>
- - ` IBAN ` :   LU28 0019 4006 4475 0000
- - ` BIC  ` :   BSUILULLREG
- - ` CI   ` :   ???
+<ul>
+<li> ´ IBAN ´ : LU28 0019 4006 4475 0000 </li>
+<li> ´ BIC  ´ : BSUILULLREG </li>
+<li> ´ CI   ´ : ??? </li>
+</ul>
 
 <h4> IBAN format </h4>
 <b> CCpp bbbk kkkk kkkk kkkk k </b>
- - ` CC   ` :    ISO Country Code
- - ` pp   ` :    3 digits IBAN checksum
- - ` b    ` :    3 digits banking code
- - ` k    ` :    13 digits account number
+<ul>
+<li> ´ CC   ´ : ISO Country Code </li>
+<li> ´ pp   ´ : 3 digits IBAN checksum </li>
+<li> ´ b    ´ : 3 digits banking code </li>
+<li> ´ k    ´ : 13 digits account number </li>
+</ul>
 
 Length: 20
 
 <h4> CI format </h4>
 <b> CCpp ZZZ 0nnnnnnnnnnnnnnnnnn </b>
- - ` C    ` :    ISO Country Code
- - ` p    ` :    2 digits IBAN checksum
- - ` Z    ` :    3 digits alphanum creditor business code
- - ` 0    ` :    1 digit fixed value 0
- - ` n    ` :    18 digits alphanumeric national identification code
+<ul>
+<li> ´ C    ´ : ISO Country Code </li>
+<li> ´ p    ´ : 2 digits IBAN checksum </li>
+<li> ´ Z    ´ : 3 digits alphanum creditor business code </li>
+<li> ´ 0    ´ : 1 digit fixed value 0 </li>
+<li> ´ n    ´ : 18 digits alphanumeric national identification code </li>
+</ul>
 
 Length: 26
 
