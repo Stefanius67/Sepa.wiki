@@ -8,9 +8,9 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 <h4> Valid testvalues </h4>
 <ul>
-<li><pre> IBAN </pre> : LU28 0019 4006 4475 0000 </li>
-<li><pre> BIC  </pre> : BSUILULLREG </li>
-<li><pre> CI   </pre> : ??? </li>
+<li><b> IBAN </b> : LU28 0019 4006 4475 0000 </li>
+<li><b> BIC  </b> : BSUILULLREG </li>
+<li><b> CI   </b> : ??? </li>
 </ul>
 
 <h4> IBAN format </h4>
