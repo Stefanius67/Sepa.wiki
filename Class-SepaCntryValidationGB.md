@@ -1,0 +1,189 @@
+<a name="sepacntryvalidationgb"></a>
+Full name:     **\SKien\Sepa\CntryValidation\SepaCntryValidationGB**    
+Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](./Class-SepaCntryValidationBase)**  
+
+---
+
+**Validation class for great britain IBAN and CI**
+
+### Valid testvalues
+ - IBAN:   GB29 NWBK 6016 1331 9268 19
+ - BIC:    BKENGB54XXX
+ - CI:     GB26 ZZZ SDD BKEN 000000012345678901234
+
+### IBAN format
+** CCpp bbbb bsss sskk kkkk kkkk kPP **
+ - CC:    ISO Country Code
+ - pp:    2 digits IBAN checksum
+ - b:     4 digits alpha banking code
+ - s:     6 digits numeric branch code
+ - k:     8 digits numeric account number
+
+Length: 22
+
+### CI format
+ The UK has chosen to develop a Creditor Identifier specifically for
+ the SDD Schemes, based on the format set out in the SDD Scheme Rulebooks
+ and Implementation Guides. Called the UK SEPA CI it is structured as follows:
+
+** CCpp ZZZ sssbbbbuuuuuuccccccccccccccc **
+ - C:    ISO Country Code
+ - p:    2 digits IBAN checksum
+ - Z:    3 digits alphanum creditor business code (CBC)
+ - s:    3 digits alpha scheme code i.e. SDD
+ - b:    4 digits alpha participant code i.e. the first four characters of the issuing Creditor Bank’s BIC
+ - u:    6 digits numeric bacs service user number (SUN) if one exists or six zeros in the absence of a bacs SUN
+ - c:    15 digits alphanum determined by the issuing Creditor Bank
+
+Length: 35
+
+*** All validation can be done with specification of length and regex to match format! ***
+
+#### History:
+- *2020-05-21*   initial version.
+- *2020-07-22*   added missing PHP 7.4 type hints / docBlock changes
+
+
+
+
+
+
+## Overview
+| Method | Description |
+|:---  |:---         |
+| [__construct](#__construct) |create instance of validation.|
+| [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
+| [validateBIC](#validatebic) |Validates given BIC.|
+| [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
+| [validateIBAN](#validateiban) |validates given IBAN.|
+
+## Methods
+
+### __construct
+create instance of validation.
+
+```php
+public SepaCntryValidationGB::__construct(string $strCntry)```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strCntry` | **string** | 2 sign country code |
+
+
+[[go to top]](#sepacntryvalidationgb)
+
+---
+
+
+## Inherited methods
+
+### getLastCheckSum
+Return last calculated checksum.
+
+```php
+public SepaCntryValidationBase::getLastCheckSum() : string
+```
+
+
+
+**Return Type:** *string*
+
+
+
+[[go to top]](#sepacntryvalidationgb)
+
+---
+### validateBIC
+Validates given BIC.
+
+```php
+public SepaCntryValidationBase::validateBIC(string $strBIC) : int
+```
+ISO 9362
+as far as I have determined, the format of the BIC is uniform within
+the participating countries.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strBIC` | **string** |  |
+
+**Return Type:** *int*
+
+OK ( 0 ) or errorcode
+
+[[go to top]](#sepacntryvalidationgb)
+
+---
+### validateCI
+Validates given CI (Creditor Scheme Identification).
+
+```php
+public SepaCntryValidationBase::validateCI(string $strCI) : int
+```
+The general structure for the CI is the following:
+- Position 1-2 filled with the ISO country code
+- Position 3-4 filled with the check digit according to ISO 7064 Mod 97-10
+- Position 5-7 filled with the Creditor Business Code, if not used then filled with ZZZ
+- Position 8 onwards filled with the country specific part of the identifier being
+  a national identifier of the Creditor as defined by the concerned national community.
+
+NOTE: the CBC is not taken into account when calculating the checksum!
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strCI` | **string** |  |
+
+**Return Type:** *int*
+
+OK ( 0 ) or errorcode
+Sepa::ERR_CI_INVALID_CNTRY      invalid country code.
+Sepa::ERR_CI_INVALID_LENGTH     invalid length.
+Sepa::ERR_CI_INVALID_SIGN       CI contains invalid sign(s).
+Sepa::ERR_CI_CHECKSUM           wrong checksum.
+
+**See Also:**
+- <a target="_blank" href="https://www.sepaforcorporates.com/sepa-direct-debits/sepa-creditor-identifier/">https://www.sepaforcorporates.com/sepa-direct-debits/sepa-creditor-identifier/</a> 
+- <a target="_blank" href="https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2019-09/EPC262-08%20v7.0%20Creditor%20Identifier%20Overview_0.pdf">https://www.europeanpaymentscouncil.eu/sites/default/files/kb/file/2019-09/EPC262-08%20v7.0%20Creditor%20Identifier%20Overview_0.pdf</a> 
+- <a target="_blank" href="https://www.europeanpaymentscouncil.eu/sites/default/files/KB/files/EPC114-06%20SDD%20Core%20Interbank%20IG%20V9.0%20Approved.pdf#page=10">online CI Validator</a> 
+- <a target="_blank" href="http://www.maric.info/fin/SEPA/ddchkden.htm">http://www.maric.info/fin/SEPA/ddchkden.htm</a> 
+
+[[go to top]](#sepacntryvalidationgb)
+
+---
+### validateIBAN
+validates given IBAN.
+
+```php
+public SepaCntryValidationBase::validateIBAN(string $strIBAN) : int
+```
+
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strIBAN` | **string** |  |
+
+**Return Type:** *int*
+
+OK ( 0 ) or errorcode
+Sepa::ERR_IBAN_INVALID_CNTRY    invalid country code
+Sepa::ERR_IBAN_INVALID_LENGTH   invalid length
+Sepa::ERR_IBAN_INVALID_SIGN     IBAN contains invalid sign(s)
+Sepa::ERR_IBAN_CHECKSUM         wrong checksum
+
+**See Also:**
+- <a target="_blank" href="https://www.ecbs.org/iban.htm">https://www.ecbs.org/iban.htm</a> 
+- <a target="_blank" href="http://www.pruefziffernberechnung.de/I/IBAN.shtml">http://www.pruefziffernberechnung.de/I/IBAN.shtml</a> 
+
+[[go to top]](#sepacntryvalidationgb)
+
+---
+
