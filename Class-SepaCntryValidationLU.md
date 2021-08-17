@@ -15,24 +15,24 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 <h4> IBAN format </h4>
 <b> CCpp bbbk kkkk kkkk kkkk k </b>
-<ul>
-<li><code> CC   </code> : ISO Country Code </li>
-<li><code> pp   </code> : 3 digits IBAN checksum </li>
-<li><code> b    </code> : 3 digits banking code </li>
-<li><code> k    </code> : 13 digits account number </li>
-</ul>
+<table><tbody>
+<tr><td>   CC     </td><td> ISO Country Code </td></tr>
+<tr><td>   pp     </td><td> 3 digits IBAN checksum </td></tr>
+<tr><td>   b      </td><td> 3 digits banking code </td></tr>
+<tr><td>   k      </td><td> 13 digits account number </td></tr>
+</tbody></table>
 
 Length: 20
 
 <h4> CI format </h4>
 <b> CCpp ZZZ 0nnnnnnnnnnnnnnnnnn </b>
-<ul>
-<li><code> C    </code> : ISO Country Code </li>
-<li><code> p    </code> : 2 digits IBAN checksum </li>
-<li><code> Z    </code> : 3 digits alphanum creditor business code </li>
-<li><code> 0    </code> : 1 digit fixed value 0 </li>
-<li><code> n    </code> : 18 digits alphanumeric national identification code </li>
-</ul>
+<table><tbody>
+<tr><td>   C      </td><td> ISO Country Code </td></tr>
+<tr><td>   p      </td><td> 2 digits IBAN checksum </td></tr>
+<tr><td>   Z      </td><td> 3 digits alphanum creditor business code </td></tr>
+<tr><td>   0      </td><td> 1 digit fixed value 0 </td></tr>
+<tr><td>   n      </td><td> 18 digits alphanumeric national identification code </td></tr>
+</tbody></table>
 
 Length: 26
 
