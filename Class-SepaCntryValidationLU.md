@@ -8,16 +8,16 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 <h4> Valid testvalues </h4>
 <ul>
-<li><b> IBAN </b> : LU28 0019 4006 4475 0000 </li>
-<li><b> BIC  </b> : BSUILULLREG </li>
-<li><b> CI   </b> : ??? </li>
+<li><code> IBAN</code>  : LU28 0019 4006 4475 0000 </li>
+<li><code> BIC </code>  : BSUILULLREG </li>
+<li><code> CI   </code> : ??? </li>
 </ul>
 
 <h4> IBAN format </h4>
 <b> CCpp bbbk kkkk kkkk kkkk k </b>
 <ul>
-<li><code> CC   </code> : ISO Country Code </li>
-<li><code> pp   </code> : 3 digits IBAN checksum </li>
+<li><code> CC  </code>  : ISO Country Code </li>
+<li><code> pp  </code>  : 3 digits IBAN checksum </li>
 <li><code> b    </code> : 3 digits banking code </li>
 <li><code> k    </code> : 13 digits account number </li>
 </ul>
