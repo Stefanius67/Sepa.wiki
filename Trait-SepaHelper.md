@@ -31,6 +31,7 @@ calculates valid collectiondate from given date considering businessdays
 
 ```php
 public static SepaHelper::calcCollectionDate(int $iDays, int $dtStart = null) : int
+
 ```
 
 
@@ -53,6 +54,7 @@ create unique ID.
 
 ```php
 public static SepaHelper::createUID() : string
+
 ```
 format: 99999999-9999-9999-999999999999
 
@@ -69,6 +71,7 @@ checks for target2-Day (Sepa-Businessday)
 
 ```php
 public static SepaHelper::isTarget2Day(int $dt) : bool
+
 ```
 Mo...Fr and NOT TARGET1-Day
 
@@ -98,6 +101,7 @@ replace some special chars with nearest equivalent.
 
 ```php
 public static SepaHelper::replaceSpecialChars(string $str) : string
+
 ```
 - umlauts, acute, circumflex, ...
 - square/curly brackets
@@ -126,6 +130,7 @@ public static SepaHelper::replaceSpecialChars(string $str) : string
 
 ```php
 public static SepaHelper::validString(string $str, int $iType) : string
+
 ```
 <ul>
      <li>SepaHelper::MAX35:</li>

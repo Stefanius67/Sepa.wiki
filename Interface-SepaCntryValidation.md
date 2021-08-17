@@ -31,7 +31,8 @@ CI must implement this interfaace.
 create instance of validation.
 
 ```php
-public SepaCntryValidation::__construct(string $strCntry)```
+public SepaCntryValidation::__construct(string $strCntry)
+```
 
 
 **Parameters:**
@@ -49,6 +50,7 @@ validates given BIC.
 
 ```php
 public SepaCntryValidation::validateBIC(string $strBIC) : int
+
 ```
 
 
@@ -70,6 +72,7 @@ validates given CI (Creditor Scheme Identification).
 
 ```php
 public SepaCntryValidation::validateCI(string $strCI) : int
+
 ```
 
 
@@ -91,6 +94,7 @@ validates given IBAN.
 
 ```php
 public SepaCntryValidation::validateIBAN(string $strIBAN) : int
+
 ```
 
 

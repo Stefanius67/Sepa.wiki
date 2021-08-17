@@ -54,7 +54,8 @@ uses helpers and const from trait SepaHelper
 creating SEPA Payment Instruction Info (PII)
 
 ```php
-public SepaPmtInf::__construct(\SKien\Sepa\SepaDoc $sepaDoc)```
+public SepaPmtInf::__construct(\SKien\Sepa\SepaDoc $sepaDoc)
+```
 store parent doc and generate unique id
 
 **Parameters:**
@@ -72,6 +73,7 @@ create transaction
 
 ```php
 public SepaPmtInf::addTransaction(\SKien\Sepa\SepaTxInf $oTxInf) : int
+
 ```
 
 
@@ -93,6 +95,7 @@ calculate transactioncount and controlsum for PII and update overall in parent d
 
 ```php
 public SepaPmtInf::calc(float $dblValue) : void
+
 ```
 
 
@@ -111,6 +114,7 @@ get error message for error code
 
 ```php
 public SepaPmtInf::errorMsg(int $iError, string $strLF = PHP_EOL) : string
+
 ```
 
 
@@ -133,6 +137,7 @@ get BIC
 
 ```php
 public SepaPmtInf::getBIC() : string
+
 ```
 
 
@@ -149,6 +154,7 @@ get CI (Creditor Scheme Identification)
 
 ```php
 public SepaPmtInf::getCI() : string
+
 ```
 
 
@@ -165,6 +171,7 @@ get collectiondate.
 
 ```php
 public SepaPmtInf::getCollectionDate() : string
+
 ```
 
 
@@ -181,6 +188,7 @@ get IBAN
 
 ```php
 public SepaPmtInf::getIBAN() : string
+
 ```
 
 
@@ -197,6 +205,7 @@ Return the ID
 
 ```php
 public SepaPmtInf::getId() : string
+
 ```
 
 
@@ -213,6 +222,7 @@ get full name (lastname, firstname; company name; ...)
 
 ```php
 public SepaPmtInf::getName() : string
+
 ```
 
 
@@ -229,6 +239,7 @@ get sequence type (Sepa::FRST, Sepa::SEQ_RECURRENT, Sepa::SEQ_ONE_OFF, Sepa::SEQ
 
 ```php
 public SepaPmtInf::getSeqType() : string
+
 ```
 
 
@@ -245,6 +256,7 @@ set BIC
 
 ```php
 public SepaPmtInf::setBIC(string $strBIC) : void
+
 ```
 
 
@@ -263,6 +275,7 @@ set CI (Creditor Scheme Identification)
 
 ```php
 public SepaPmtInf::setCI(string $strCI) : void
+
 ```
 
 
@@ -281,6 +294,7 @@ Set the xml node containing control sum.
 
 ```php
 public SepaPmtInf::setCtrlSumNode(\DOMElement $xmlNode) : void
+
 ```
 
 
@@ -299,6 +313,7 @@ set IBAN
 
 ```php
 public SepaPmtInf::setIBAN(string $strIBAN) : void
+
 ```
 
 
@@ -317,6 +332,7 @@ set full name (lastname, firstname; company name; ...)
 
 ```php
 public SepaPmtInf::setName(string $strName) : void
+
 ```
 
 
@@ -335,6 +351,7 @@ set sequence type (Sepa::FRST, Sepa::SEQ_RECURRENT, Sepa::SEQ_ONE_OFF, Sepa::SEQ
 
 ```php
 public SepaPmtInf::setSeqType(string $strSeqType) : void
+
 ```
 
 
@@ -353,6 +370,7 @@ Set the xml node containing transactions count.
 
 ```php
 public SepaPmtInf::setTxCountNode(\DOMElement $xmlNode) : void
+
 ```
 
 
@@ -371,6 +389,7 @@ validate object
 
 ```php
 public SepaPmtInf::validate() : int
+
 ```
 
 
@@ -391,6 +410,7 @@ calculates valid collectiondate from given date considering businessdays
 
 ```php
 public static SepaHelper::calcCollectionDate(int $iDays, int $dtStart = null) : int
+
 ```
 
 
@@ -413,6 +433,7 @@ create unique ID.
 
 ```php
 public static SepaHelper::createUID() : string
+
 ```
 format: 99999999-9999-9999-999999999999
 
@@ -429,6 +450,7 @@ checks for target2-Day (Sepa-Businessday)
 
 ```php
 public static SepaHelper::isTarget2Day(int $dt) : bool
+
 ```
 Mo...Fr and NOT TARGET1-Day
 
@@ -458,6 +480,7 @@ replace some special chars with nearest equivalent.
 
 ```php
 public static SepaHelper::replaceSpecialChars(string $str) : string
+
 ```
 - umlauts, acute, circumflex, ...
 - square/curly brackets
@@ -486,6 +509,7 @@ public static SepaHelper::replaceSpecialChars(string $str) : string
 
 ```php
 public static SepaHelper::validString(string $str, int $iType) : string
+
 ```
 <ul>
      <li>SepaHelper::MAX35:</li>

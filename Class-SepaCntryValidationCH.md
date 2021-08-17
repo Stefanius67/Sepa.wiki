@@ -55,7 +55,8 @@ Length: 18
 create instance of validation.
 
 ```php
-public SepaCntryValidationCH::__construct(string $strCntry)```
+public SepaCntryValidationCH::__construct(string $strCntry)
+```
 
 
 **Parameters:**
@@ -77,6 +78,7 @@ Return last calculated checksum.
 
 ```php
 public SepaCntryValidationBase::getLastCheckSum() : string
+
 ```
 
 
@@ -93,6 +95,7 @@ Validates given BIC.
 
 ```php
 public SepaCntryValidationBase::validateBIC(string $strBIC) : int
+
 ```
 ISO 9362
 as far as I have determined, the format of the BIC is uniform within
@@ -116,6 +119,7 @@ Validates given CI (Creditor Scheme Identification).
 
 ```php
 public SepaCntryValidationBase::validateCI(string $strCI) : int
+
 ```
 The general structure for the CI is the following:
 - Position 1-2 filled with the ISO country code
@@ -154,6 +158,7 @@ validates given IBAN.
 
 ```php
 public SepaCntryValidationBase::validateIBAN(string $strIBAN) : int
+
 ```
 
 

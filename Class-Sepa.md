@@ -116,6 +116,7 @@ Add validation to the package.
 
 ```php
 public static Sepa::addValidation(string $strCntry, string $strValidationClass) : void
+
 ```
 PHP class $strValidationClass must inmplement the SepaCntryValidation interface.
 
@@ -135,6 +136,7 @@ Check, if validation level is set.
 
 ```php
 public static Sepa::checkValidation(int $wValidation) : bool
+
 ```
 
 
@@ -156,6 +158,7 @@ Message to given BIC errorcode
 
 ```php
 public static Sepa::errorMsg(int $iError) : string
+
 ```
 
 
@@ -177,6 +180,7 @@ Message to given BIC errorcode
 
 ```php
 public static Sepa::errorMsgBIC(int $iError) : string
+
 ```
 
 
@@ -198,6 +202,7 @@ Message to given CI errorcode
 
 ```php
 public static Sepa::errorMsgCI(int $iError) : string
+
 ```
 
 
@@ -219,6 +224,7 @@ Message to given IBAN errorcode
 
 ```php
 public static Sepa::errorMsgIBAN(int $iError) : string
+
 ```
 
 
@@ -240,6 +246,7 @@ Message to given payment info errorcode
 
 ```php
 public static Sepa::errorMsgPmtInf(int $iError, string $strLF = PHP_EOL) : string
+
 ```
 
 
@@ -262,6 +269,7 @@ Message to given transaction info errorcode
 
 ```php
 public static Sepa::errorMsgTxInf(int $iError, string $strLF = PHP_EOL) : string
+
 ```
 
 
@@ -284,6 +292,7 @@ initializition of package
 
 ```php
 public static Sepa::init() : void
+
 ```
 
 
@@ -297,6 +306,7 @@ Load error messages from JSON file
 
 ```php
 public static Sepa::loadErrorMsg(string $strFilename = 'sepa_error.json') : void
+
 ```
 
 
@@ -315,6 +325,7 @@ Destroing the static arrays.
 
 ```php
 public static Sepa::reset() : void
+
 ```
 This method mainly is provided for use in the PHPUnit TestCases to reset the static object!
 
@@ -328,6 +339,7 @@ Set the validation level.
 
 ```php
 public static Sepa::setValidationLevel(int $wValidation) : void
+
 ```
 Any combination of:
  Sepa::V_NO_VALIDATION         no validation at all (not recommended!)
@@ -355,6 +367,7 @@ validates given BIC.
 
 ```php
 public static Sepa::validateBIC(string& $strBIC) : int
+
 ```
 
 
@@ -376,6 +389,7 @@ validates given CI (Creditor Scheme Identification).
 
 ```php
 public static Sepa::validateCI(string& $strCI) : int
+
 ```
 
 
@@ -397,6 +411,7 @@ validates given IBAN.
 
 ```php
 public static Sepa::validateIBAN(string& $strIBAN) : int
+
 ```
 
 
@@ -422,6 +437,7 @@ calculates valid collectiondate from given date considering businessdays
 
 ```php
 public static SepaHelper::calcCollectionDate(int $iDays, int $dtStart = null) : int
+
 ```
 
 
@@ -444,6 +460,7 @@ create unique ID.
 
 ```php
 public static SepaHelper::createUID() : string
+
 ```
 format: 99999999-9999-9999-999999999999
 
@@ -460,6 +477,7 @@ checks for target2-Day (Sepa-Businessday)
 
 ```php
 public static SepaHelper::isTarget2Day(int $dt) : bool
+
 ```
 Mo...Fr and NOT TARGET1-Day
 
@@ -489,6 +507,7 @@ replace some special chars with nearest equivalent.
 
 ```php
 public static SepaHelper::replaceSpecialChars(string $str) : string
+
 ```
 - umlauts, acute, circumflex, ...
 - square/curly brackets
@@ -517,6 +536,7 @@ public static SepaHelper::replaceSpecialChars(string $str) : string
 
 ```php
 public static SepaHelper::validString(string $str, int $iType) : string
+
 ```
 <ul>
      <li>SepaHelper::MAX35:</li>

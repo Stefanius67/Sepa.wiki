@@ -58,7 +58,8 @@ uses helpers and const from trait SepaHelper
 Create transaction info.
 
 ```php
-public SepaTxInf::__construct(string $type)```
+public SepaTxInf::__construct(string $type)
+```
 
 
 **Parameters:**
@@ -76,6 +77,7 @@ Get error message for error code.
 
 ```php
 public SepaTxInf::errorMsg(int $iError, string $strLF = PHP_EOL) : string
+
 ```
 There can be multiple errors on one single transaction.
 
@@ -98,6 +100,7 @@ Set properties through associative array
 
 ```php
 public SepaTxInf::fromArray(string[] $aProperties) : void
+
 ```
 
 
@@ -116,6 +119,7 @@ Get BIC
 
 ```php
 public SepaTxInf::getBIC() : string
+
 ```
 
 
@@ -132,6 +136,7 @@ Return the date when the mandate identification signed (only debit)
 
 ```php
 public SepaTxInf::getDateOfSignature() : string
+
 ```
 
 
@@ -148,6 +153,7 @@ Get description
 
 ```php
 public SepaTxInf::getDescription() : string
+
 ```
 
 
@@ -164,6 +170,7 @@ Get IBAN
 
 ```php
 public SepaTxInf::getIBAN() : string
+
 ```
 
 
@@ -180,6 +187,7 @@ Get mandate mdentification (only debit)
 
 ```php
 public SepaTxInf::getMandateId() : string
+
 ```
 
 
@@ -196,6 +204,7 @@ Get full name (lastname, firstname; company name; ...)
 
 ```php
 public SepaTxInf::getName() : string
+
 ```
 
 
@@ -212,6 +221,7 @@ Get payment id
 
 ```php
 public SepaTxInf::getPaymentId() : string
+
 ```
 
 
@@ -228,6 +238,7 @@ Return type
 
 ```php
 public SepaTxInf::getType() : string
+
 ```
 
 
@@ -244,6 +255,7 @@ Get ultimate debitor name (information purpose only)
 
 ```php
 public SepaTxInf::getUltimateName() : string
+
 ```
 
 
@@ -260,6 +272,7 @@ Get value of the transaction
 
 ```php
 public SepaTxInf::getValue() : float
+
 ```
 
 
@@ -276,6 +289,7 @@ Set BIC
 
 ```php
 public SepaTxInf::setBIC(string $strBIC) : void
+
 ```
 
 
@@ -294,6 +308,7 @@ Set the date when the mandate identification signed (only debit)
 
 ```php
 public SepaTxInf::setDateOfSignature(mixed $DateOfSignature) : void
+
 ```
 
 
@@ -312,6 +327,7 @@ Set description
 
 ```php
 public SepaTxInf::setDescription(string $strDescription) : void
+
 ```
 
 
@@ -330,6 +346,7 @@ Set IBAN
 
 ```php
 public SepaTxInf::setIBAN(string $strIBAN) : void
+
 ```
 
 
@@ -348,6 +365,7 @@ Set mandate identification (only debit)
 
 ```php
 public SepaTxInf::setMandateId(string $strMandateId) : void
+
 ```
 
 
@@ -366,6 +384,7 @@ Set full name (lastname, firstname; company name; ...)
 
 ```php
 public SepaTxInf::setName(string $strName) : void
+
 ```
 
 
@@ -384,6 +403,7 @@ Set payment id
 
 ```php
 public SepaTxInf::setPaymentId(string $strPaymentId) : void
+
 ```
 
 
@@ -402,6 +422,7 @@ Set ultimate debitor name (information purpose only)
 
 ```php
 public SepaTxInf::setUltimateName(string $strUltimateName) : void
+
 ```
 
 
@@ -420,6 +441,7 @@ Set value of the transaction
 
 ```php
 public SepaTxInf::setValue(float $dblValue) : void
+
 ```
 
 
@@ -438,6 +460,7 @@ Validate object
 
 ```php
 public SepaTxInf::validate() : int
+
 ```
 
 
@@ -458,6 +481,7 @@ calculates valid collectiondate from given date considering businessdays
 
 ```php
 public static SepaHelper::calcCollectionDate(int $iDays, int $dtStart = null) : int
+
 ```
 
 
@@ -480,6 +504,7 @@ create unique ID.
 
 ```php
 public static SepaHelper::createUID() : string
+
 ```
 format: 99999999-9999-9999-999999999999
 
@@ -496,6 +521,7 @@ checks for target2-Day (Sepa-Businessday)
 
 ```php
 public static SepaHelper::isTarget2Day(int $dt) : bool
+
 ```
 Mo...Fr and NOT TARGET1-Day
 
@@ -525,6 +551,7 @@ replace some special chars with nearest equivalent.
 
 ```php
 public static SepaHelper::replaceSpecialChars(string $str) : string
+
 ```
 - umlauts, acute, circumflex, ...
 - square/curly brackets
@@ -553,6 +580,7 @@ public static SepaHelper::replaceSpecialChars(string $str) : string
 
 ```php
 public static SepaHelper::validString(string $str, int $iType) : string
+
 ```
 <ul>
      <li>SepaHelper::MAX35:</li>
