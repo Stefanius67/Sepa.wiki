@@ -8,8 +8,6 @@
         * [SepaDoc](./Class-SepaDoc)
         * [SepaPmtInf](./Class-SepaPmtInf)
         * [SepaTxInf](./Class-SepaTxInf)
-      * Traits
-        * [SepaHelper](./Trait-SepaHelper)
     * \SKien\Sepa\CntryValidation
 
       * Classes

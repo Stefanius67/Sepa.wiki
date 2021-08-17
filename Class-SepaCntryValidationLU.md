@@ -4,37 +4,33 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 ---
 
-**Validation class for luxembourgian IBAN and CI**
+**Validation class for luxembourgian IBAN and CI.**
 
-### Valid testvalues
- - IBAN:   LU28 0019 4006 4475 0000
- - BIC:    BSUILULLREG
- - CI:     ???
+<h4> Valid testvalues </h4>
+ - ` IBAN ` :   LU28 0019 4006 4475 0000
+ - ` BIC  ` :   BSUILULLREG
+ - ` CI   ` :   ???
 
-### IBAN format
-** CCpp bbbk kkkk kkkk kkkk k **
- - CC:    ISO Country Code
- - pp:    3 digits IBAN checksum
- - b:     3 digits banking code
- - k:     13 digits account number
+<h4> IBAN format </h4>
+<b> CCpp bbbk kkkk kkkk kkkk k </b>
+ - ` CC   ` :    ISO Country Code
+ - ` pp   ` :    3 digits IBAN checksum
+ - ` b    ` :    3 digits banking code
+ - ` k    ` :    13 digits account number
 
 Length: 20
 
-### CI format
-** CCpp ZZZ 0nnnnnnnnnnnnnnnnnn **
- - C:    ISO Country Code
- - p:    2 digits IBAN checksum
- - Z:    3 digits alphanum creditor business code
- - 0:    1 digit fixed value 0
- - n:    18 digits alphanumeric national identification code
+<h4> CI format </h4>
+<b> CCpp ZZZ 0nnnnnnnnnnnnnnnnnn </b>
+ - ` C    ` :    ISO Country Code
+ - ` p    ` :    2 digits IBAN checksum
+ - ` Z    ` :    3 digits alphanum creditor business code
+ - ` 0    ` :    1 digit fixed value 0
+ - ` n    ` :    18 digits alphanumeric national identification code
 
 Length: 26
 
-*** All validation can be done with specification of length and regex to match format! ***
-
-#### History:
-- *2020-05-21*   initial version.
-- *2020-07-22*   added missing PHP 7.4 type hints / docBlock changes
+<b>All validation can be done with specification of length and regex to match format! </b>
 
 
 
@@ -44,7 +40,7 @@ Length: 26
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |create instance of luxembourge validation.|
+| [__construct](#__construct) |Create instance of luxembourge validation.|
 | [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
@@ -53,7 +49,7 @@ Length: 26
 ## Methods
 
 ### __construct
-create instance of luxembourge validation.
+Create instance of luxembourge validation.
 
 ```php
 public SepaCntryValidationLU::__construct(string $strCntry)

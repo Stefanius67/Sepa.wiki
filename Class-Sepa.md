@@ -89,9 +89,7 @@ error messages and to make methods of trait SepaHelper available.
 | Method | Description |
 |:---  |:---         |
 | [addValidation](#addvalidation) |Add validation to the package.|
-| [calcCollectionDate](#calccollectiondate) |calculates valid collectiondate from given date considering businessdays|
 | [checkValidation](#checkvalidation) |Check, if validation level is set.|
-| [createUID](#createuid) |create unique ID.|
 | [errorMsg](#errormsg) |Message to given BIC errorcode|
 | [errorMsgBIC](#errormsgbic) |Message to given BIC errorcode|
 | [errorMsgCI](#errormsgci) |Message to given CI errorcode|
@@ -99,15 +97,12 @@ error messages and to make methods of trait SepaHelper available.
 | [errorMsgPmtInf](#errormsgpmtinf) |Message to given payment info errorcode|
 | [errorMsgTxInf](#errormsgtxinf) |Message to given transaction info errorcode|
 | [init](#init) |initializition of package|
-| [isTarget2Day](#istarget2day) |checks for target2-Day (Sepa-Businessday)|
 | [loadErrorMsg](#loaderrormsg) |Load error messages from JSON file|
-| [replaceSpecialChars](#replacespecialchars) |replace some special chars with nearest equivalent.|
 | [reset](#reset) |Destroing the static arrays.|
 | [setValidationLevel](#setvalidationlevel) |Set the validation level.|
 | [validateBIC](#validatebic) |validates given BIC.|
 | [validateCI](#validateci) |validates given CI (Creditor Scheme Identification).|
 | [validateIBAN](#validateiban) |validates given IBAN.|
-| [validString](#validstring) |<b>make valid SEPA string.</b> <ol>      <li>replacement of special chars</li>      <li>limitation to supported chars dependend on validation type</li>      <li>restriction to max length dependend on validation type</li> </ol>|
 
 ## Methods
 
@@ -424,151 +419,6 @@ public static Sepa::validateIBAN(string& $strIBAN) : int
 **Return Type:** *int*
 
 OK ( 0 ) or errorcode
-
-[[go to top]](#sepa)
-
----
-
-
-## Inherited methods
-
-### calcCollectionDate
-calculates valid collectiondate from given date considering businessdays
-
-```php
-public static SepaHelper::calcCollectionDate(int $iDays, int $dtStart = null) : int
-
-```
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `iDays` | **int** |  |
-| `dtStart` | **int** | unix timestamp start date (if null, current date is used) |
-
-**Return Type:** *int*
-
-unix timestamp
-
-[[go to top]](#sepa)
-
----
-### createUID
-create unique ID.
-
-```php
-public static SepaHelper::createUID() : string
-
-```
-format: 99999999-9999-9999-999999999999
-
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepa)
-
----
-### isTarget2Day
-checks for target2-Day (Sepa-Businessday)
-
-```php
-public static SepaHelper::isTarget2Day(int $dt) : bool
-
-```
-Mo...Fr and NOT TARGET1-Day
-
-TARGET1 Days:
- » New Year
- » Good Day
- » Easter Monday
- » 1'st May
- » 1.Christmas
- » 2.Christmas
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `dt` | **int** | unix timestamp to check |
-
-**Return Type:** *bool*
-
-
-
-[[go to top]](#sepa)
-
----
-### replaceSpecialChars
-replace some special chars with nearest equivalent.
-
-```php
-public static SepaHelper::replaceSpecialChars(string $str) : string
-
-```
-- umlauts, acute, circumflex, ...
-- square/curly brackets
-- underscore, at
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `str` | **string** | text to process |
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepa)
-
----
-### validString
-<b>make valid SEPA string.</b>
-<ol>
-     <li>replacement of special chars</li>
-     <li>limitation to supported chars dependend on validation type</li>
-     <li>restriction to max length dependend on validation type</li>
-</ol>
-
-```php
-public static SepaHelper::validString(string $str, int $iType) : string
-
-```
-<ul>
-     <li>SepaHelper::MAX35:</li>
-     <li>SepaHelper::MAX70:</li>
-     <li>SepaHelper::MAX140:</li>
-     <li>SepaHelper::MAX1025:
-         <ul>
-             <li>max length = MAX[xxx]</li>
-             <li>supported chars: A...Z, a...z, 0...9, blank, dot, comma plus, minus, slash, questionmark, colon, open/closing bracket</li>
-         </ul></li>
-     <li>SepaHelper::ID1:
-         <ul>
-             <li>max length = 35</li>
-             <li>supported chars: A...Z, a...z, 0...9, blank, dot, comma plus, minus, slash</li>
-         </ul></li>
-     <li>SepaHelper::ID2:
-         <ul>
-             <li>max length = 35</li>
-             <li>supported chars: ID1 without blank</li>
-         </ul></li>
-</ul>
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `str` | **string** | string to validate |
-| `iType` | **int** | type of validation: one of SepaHelper::MAX35, SepaHelper::MAX70, SepaHelper::MAX140, SepaHelper::MAX1025, SepaHelper::ID1, SepaHelper::ID2 |
-
-**Return Type:** *string*
-
-
 
 [[go to top]](#sepa)
 

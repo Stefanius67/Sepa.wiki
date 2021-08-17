@@ -13,13 +13,6 @@
 | [SepaTxInf](./Class-SepaTxInf) | Class representing transaction (used for CreditTransferTx and DirectDebitTx)|
 
 
-#### Traits
-
-| Trait | Description |
-|---    |---          |
-| [SepaHelper](./Trait-SepaHelper) | Helper trait containing some methods used by multiple classes in package|
-
-
 
 
 ### Namespace: \SKien\Sepa\CntryValidation
@@ -37,7 +30,7 @@
 | [SepaCntryValidationFR](./Class-SepaCntryValidationFR) | Validation class for french IBAN and CI|
 | [SepaCntryValidationGB](./Class-SepaCntryValidationGB) | Validation class for great britain IBAN and CI|
 | [SepaCntryValidationIT](./Class-SepaCntryValidationIT) | Validation class for italian IBAN and CI|
-| [SepaCntryValidationLU](./Class-SepaCntryValidationLU) | Validation class for luxembourgian IBAN and CI|
+| [SepaCntryValidationLU](./Class-SepaCntryValidationLU) | Validation class for luxembourgian IBAN and CI.|
 
 
 
