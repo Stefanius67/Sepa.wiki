@@ -5,7 +5,6 @@
       * [SepaDoc](./Class-SepaDoc)
       * [SepaPmtInf](./Class-SepaPmtInf)
       * [SepaTxInf](./Class-SepaTxInf)
-      * [SepaHelper](./Trait-SepaHelper)
     * \SKien\Sepa\CntryValidation
       * [SepaCntryValidationAT](./Class-SepaCntryValidationAT)
       * [SepaCntryValidationBE](./Class-SepaCntryValidationBE)
