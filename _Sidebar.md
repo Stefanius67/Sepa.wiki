@@ -1,4 +1,5 @@
   * [Home](./Home)
+    * [The basic structure of a SEPA document](./The-basic-structure-of-a-SEPA-document)
   * [SEPA XML Generator Reference](./Class--Reference)
     * \SKien\Sepa
       * [Sepa](./Class-Sepa)
