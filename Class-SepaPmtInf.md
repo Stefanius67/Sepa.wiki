@@ -3,9 +3,13 @@ Full name:     **\SKien\Sepa\SepaPmtInf**
 
 ---
 
-### Class representing Payment Instruction Info (PII)
+### Class representing Payment Instruction Info (PII).
 
-
+#### Usage:
+1. Create a instance of this class and set all properties using the `SepaPmtInf::setXXX()` methods
+   or `SepaPmtInf::fromArray()`.
+2. Attach the instance to the `SepaDoc` usinf the `SepaDoc::addPaymentInstructionInfo()` method.
+3. Generate the desired transactions (`new SepaTxInf()`) and assign them to this payment info instance.
 
 
 
@@ -111,15 +115,18 @@ Set properties through associative array.
 public SepaPmtInf::fromArray(string[] $aProperties) : void
 
 ```
+Example array:
 ```php
   $aPPI = [
-      'strName' => <name>,
-      'strCI' => <CI>,
-      'strIBAN' => <IBAN>,
-      'strBIC' => <BIC>,
+      'strName' => '<name>',
+      'strCI' => '<CI>',
+      'strIBAN' => '<IBAN>',
+      'strBIC' => '<BIC>',
       'strSeqType' => Sepa::SEQ_xxx,
   ];
 ```
+The array does not have to contain all of the properties. The missing properties
+can be set later using the respective setXXX method.
 
 **Parameters:**
 

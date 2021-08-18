@@ -9,8 +9,8 @@
 |---    |---          |
 | [Sepa](./Class-Sepa) | Package to create sepa-xml File.|
 | [SepaDoc](./Class-SepaDoc) | Main class to create a Sepa-Document.|
-| [SepaPmtInf](./Class-SepaPmtInf) | Class representing Payment Instruction Info (PII)|
-| [SepaTxInf](./Class-SepaTxInf) | Class representing transaction (used for CreditTransferTx and DirectDebitTx)|
+| [SepaPmtInf](./Class-SepaPmtInf) | Class representing Payment Instruction Info (PII).|
+| [SepaTxInf](./Class-SepaTxInf) | Class representing a transaction.|
 
 
 

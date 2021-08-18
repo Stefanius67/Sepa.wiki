@@ -3,13 +3,26 @@ Full name:     **\SKien\Sepa\SepaTxInf**
 
 ---
 
-### Class representing transaction (used for CreditTransferTx and DirectDebitTx)
+### Class representing a transaction.
 
-uses helpers and const from trait SepaHelper
+The class can be used for both - CreditTransferTx and DirectDebitTx.
 
+Mandatory properties:
+- Name
+- IBAN
+- BIC
+- ammount
+- Description
 
-**See Also:**
-- [\SKien\Sepa\SepaHelper](Class-SepaHelper)
+only mandatory for CDD:
+- Mandate ID
+- Mandate date of signature
+- If no payment ID is set, an unique ID is created internaly
+
+> <b>Note:</b><br/>
+> The return values of the `getXXX()` methods can differ from the passed values
+(`setXXX() / fromArray()`) since they  may have been converted and limited to a max. length.
+
 
 
 
@@ -19,28 +32,28 @@ uses helpers and const from trait SepaHelper
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |Create transaction info.|
-| [errorMsg](#errormsg) |Get error message for error code.|
-| [fromArray](#fromarray) |Set properties through associative array|
-| [getBIC](#getbic) |Get BIC|
-| [getDateOfSignature](#getdateofsignature) |Return the date when the mandate identification signed (only debit)|
-| [getDescription](#getdescription) |Get description|
-| [getIBAN](#getiban) |Get IBAN|
-| [getMandateId](#getmandateid) |Get mandate mdentification (only debit)|
-| [getName](#getname) |Get full name (lastname, firstname; company name; ...)|
-| [getPaymentId](#getpaymentid) |Get payment id|
-| [getType](#gettype) |Return type|
-| [getUltimateName](#getultimatename) |Get ultimate debitor name (information purpose only)|
-| [getValue](#getvalue) |Get value of the transaction|
-| [setBIC](#setbic) |Set BIC|
-| [setDateOfSignature](#setdateofsignature) |Set the date when the mandate identification signed (only debit)|
-| [setDescription](#setdescription) |Set description|
-| [setIBAN](#setiban) |Set IBAN|
-| [setMandateId](#setmandateid) |Set mandate identification (only debit)|
-| [setName](#setname) |Set full name (lastname, firstname; company name; ...)|
-| [setPaymentId](#setpaymentid) |Set payment id|
-| [setUltimateName](#setultimatename) |Set ultimate debitor name (information purpose only)|
-| [setValue](#setvalue) |Set value of the transaction|
-| [validate](#validate) |Validate object|
+| [errorMsg](#errormsg) |Get the error message for given error code.|
+| [fromArray](#fromarray) |Set properties through associative array.|
+| [getBIC](#getbic) |Get the BIC.|
+| [getDateOfSignature](#getdateofsignature) |Return the date when the mandate identification signed.|
+| [getDescription](#getdescription) |Get the description.|
+| [getIBAN](#getiban) |Get the IBAN.|
+| [getMandateId](#getmandateid) |Get the mandate identification.|
+| [getName](#getname) |Get the full name (lastname, firstname; company name; ...).|
+| [getPaymentId](#getpaymentid) |Get the payment id.|
+| [getType](#gettype) |Return the transaction type.|
+| [getUltimateName](#getultimatename) |Get the ultimate debitor name.|
+| [getValue](#getvalue) |Get the value of the transaction.|
+| [setBIC](#setbic) |Set the BIC.|
+| [setDateOfSignature](#setdateofsignature) |Set the date when the mandate identification signed (only CDD).|
+| [setDescription](#setdescription) |Set the description.|
+| [setIBAN](#setiban) |Set the IBAN.|
+| [setMandateId](#setmandateid) |Set the mandate identification (only CDD).|
+| [setName](#setname) |Set full name (lastname, firstname; company name; ...).|
+| [setPaymentId](#setpaymentid) |Set the payment id (only CDD).|
+| [setUltimateName](#setultimatename) |Set ultimate debitor name (optional - information purpose only)|
+| [setValue](#setvalue) |Set the value (amount) of the transaction.|
+| [validate](#validate) |Validate the object.|
 
 ## Methods
 
@@ -63,20 +76,23 @@ public SepaTxInf::__construct(string $type)
 
 ---
 ### errorMsg
-Get error message for error code.
+Get the error message for given error code.
 
 ```php
 public SepaTxInf::errorMsg(int $iError, string $strLF = PHP_EOL) : string
 
 ```
-There can be multiple errors on one single transaction.
+Since a transaction info can contain multiple errors, the result may contain more than
+one message separated by a separator. <br/>
+The separator can be specified to meet the needs of different output destinations.
+Default value is a linefeed.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iError` | **int**  |  |
-| `strLF` | **string**  | Separator for multi errors (default: PHP_EOL; posible values: '<br />', '; ', ...) |
+| `iError` | **int**  | the errorcode |
+| `strLF` | **string**  | Separator for multiple errors (default: PHP_EOL; posible values: '&lt;br/&gt;', ';', ...) |
 
 **Return Type:** *string*
 
@@ -86,13 +102,28 @@ There can be multiple errors on one single transaction.
 
 ---
 ### fromArray
-Set properties through associative array
+Set properties through associative array.
 
 ```php
 public SepaTxInf::fromArray(string[] $aProperties) : void
 
 ```
-
+Example array:
+```php
+  $aPPI = [
+      'strName' => '<name>',
+      'strIBAN' => '<IBAN>',
+      'strBIC' => '<BIC>',
+      'strMandateId' => '<MandateId>',
+      'strDateOfSignature' => '<DateOfSignature>',
+      'strDescription' => '<Description>',
+      'strUltimateName' => '<UltimateName>',
+      'strPaymentId' => '<PaymentId>',
+      'dblValue' => 123.4,
+  ];
+```
+The array does not have to contain all of the properties. Mandatory properties
+can be set later using the respective setXXX method, optional ones can be left out.
 
 **Parameters:**
 
@@ -105,7 +136,7 @@ public SepaTxInf::fromArray(string[] $aProperties) : void
 
 ---
 ### getBIC
-Get BIC
+Get the BIC.
 
 ```php
 public SepaTxInf::getBIC() : string
@@ -122,7 +153,7 @@ public SepaTxInf::getBIC() : string
 
 ---
 ### getDateOfSignature
-Return the date when the mandate identification signed (only debit)
+Return the date when the mandate identification signed.
 
 ```php
 public SepaTxInf::getDateOfSignature() : string
@@ -139,7 +170,7 @@ public SepaTxInf::getDateOfSignature() : string
 
 ---
 ### getDescription
-Get description
+Get the description.
 
 ```php
 public SepaTxInf::getDescription() : string
@@ -156,7 +187,7 @@ public SepaTxInf::getDescription() : string
 
 ---
 ### getIBAN
-Get IBAN
+Get the IBAN.
 
 ```php
 public SepaTxInf::getIBAN() : string
@@ -173,7 +204,7 @@ public SepaTxInf::getIBAN() : string
 
 ---
 ### getMandateId
-Get mandate mdentification (only debit)
+Get the mandate identification.
 
 ```php
 public SepaTxInf::getMandateId() : string
@@ -190,7 +221,7 @@ public SepaTxInf::getMandateId() : string
 
 ---
 ### getName
-Get full name (lastname, firstname; company name; ...)
+Get the full name (lastname, firstname; company name; ...).
 
 ```php
 public SepaTxInf::getName() : string
@@ -207,13 +238,13 @@ public SepaTxInf::getName() : string
 
 ---
 ### getPaymentId
-Get payment id
+Get the payment id.
 
 ```php
 public SepaTxInf::getPaymentId() : string
 
 ```
-
+This ID can be created internaly.
 
 
 **Return Type:** *string*
@@ -224,7 +255,7 @@ public SepaTxInf::getPaymentId() : string
 
 ---
 ### getType
-Return type
+Return the transaction type.
 
 ```php
 public SepaTxInf::getType() : string
@@ -235,13 +266,13 @@ public SepaTxInf::getType() : string
 
 **Return Type:** *string*
 
-
+(Sepa::CDD or Sepa::CCT)
 
 [[go to top]](#sepatxinf)
 
 ---
 ### getUltimateName
-Get ultimate debitor name (information purpose only)
+Get the ultimate debitor name.
 
 ```php
 public SepaTxInf::getUltimateName() : string
@@ -258,7 +289,7 @@ public SepaTxInf::getUltimateName() : string
 
 ---
 ### getValue
-Get value of the transaction
+Get the value of the transaction.
 
 ```php
 public SepaTxInf::getValue() : float
@@ -275,7 +306,7 @@ public SepaTxInf::getValue() : float
 
 ---
 ### setBIC
-Set BIC
+Set the BIC.
 
 ```php
 public SepaTxInf::setBIC(string $strBIC) : void
@@ -294,7 +325,7 @@ public SepaTxInf::setBIC(string $strBIC) : void
 
 ---
 ### setDateOfSignature
-Set the date when the mandate identification signed (only debit)
+Set the date when the mandate identification signed (only CDD).
 
 ```php
 public SepaTxInf::setDateOfSignature(mixed $DateOfSignature) : void
@@ -313,7 +344,7 @@ public SepaTxInf::setDateOfSignature(mixed $DateOfSignature) : void
 
 ---
 ### setDescription
-Set description
+Set the description.
 
 ```php
 public SepaTxInf::setDescription(string $strDescription) : void
@@ -332,7 +363,7 @@ public SepaTxInf::setDescription(string $strDescription) : void
 
 ---
 ### setIBAN
-Set IBAN
+Set the IBAN.
 
 ```php
 public SepaTxInf::setIBAN(string $strIBAN) : void
@@ -351,7 +382,7 @@ public SepaTxInf::setIBAN(string $strIBAN) : void
 
 ---
 ### setMandateId
-Set mandate identification (only debit)
+Set the mandate identification (only CDD).
 
 ```php
 public SepaTxInf::setMandateId(string $strMandateId) : void
@@ -370,7 +401,7 @@ public SepaTxInf::setMandateId(string $strMandateId) : void
 
 ---
 ### setName
-Set full name (lastname, firstname; company name; ...)
+Set full name (lastname, firstname; company name; ...).
 
 ```php
 public SepaTxInf::setName(string $strName) : void
@@ -389,13 +420,13 @@ public SepaTxInf::setName(string $strName) : void
 
 ---
 ### setPaymentId
-Set payment id
+Set the payment id (only CDD).
 
 ```php
 public SepaTxInf::setPaymentId(string $strPaymentId) : void
 
 ```
-
+If no payment ID set, an unique ID is created internaly.
 
 **Parameters:**
 
@@ -408,7 +439,7 @@ public SepaTxInf::setPaymentId(string $strPaymentId) : void
 
 ---
 ### setUltimateName
-Set ultimate debitor name (information purpose only)
+Set ultimate debitor name (optional - information purpose only)
 
 ```php
 public SepaTxInf::setUltimateName(string $strUltimateName) : void
@@ -427,7 +458,7 @@ public SepaTxInf::setUltimateName(string $strUltimateName) : void
 
 ---
 ### setValue
-Set value of the transaction
+Set the value (amount) of the transaction.
 
 ```php
 public SepaTxInf::setValue(float $dblValue) : void
@@ -446,7 +477,7 @@ public SepaTxInf::setValue(float $dblValue) : void
 
 ---
 ### validate
-Validate object
+Validate the object.
 
 ```php
 public SepaTxInf::validate() : int

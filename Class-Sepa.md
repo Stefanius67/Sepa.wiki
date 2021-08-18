@@ -83,10 +83,6 @@ error messages.
 |:---  |:---         |
 | [addValidation](#addvalidation) |Add validation to the package.|
 | [errorMsg](#errormsg) |Message to the given errorcode for IBAN / BIC / CI validation errors.|
-| [errorMsgBIC](#errormsgbic) |Message to the given BIC errorcode.|
-| [errorMsgCI](#errormsgci) |Message to the given CI errorcode.|
-| [errorMsgIBAN](#errormsgiban) |Message to the given IBAN errorcode.|
-| [errorMsgTxInf](#errormsgtxinf) |Message to the given transaction info errorcode.|
 | [init](#init) |Initializition of the package.|
 | [loadErrorMsg](#loaderrormsg) |Load error messages from JSON file.|
 | [setValidationLevel](#setvalidationlevel) |Set the validation level.|
@@ -130,97 +126,6 @@ public static Sepa::errorMsg(int $iError) : string
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `iError` | **int**  | the errorcode |
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepa)
-
----
-### errorMsgBIC
-Message to the given BIC errorcode.
-
-```php
-public static Sepa::errorMsgBIC(int $iError) : string
-
-```
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `iError` | **int**  | the errorcode |
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepa)
-
----
-### errorMsgCI
-Message to the given CI errorcode.
-
-```php
-public static Sepa::errorMsgCI(int $iError) : string
-
-```
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `iError` | **int**  | the errorcode |
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepa)
-
----
-### errorMsgIBAN
-Message to the given IBAN errorcode.
-
-```php
-public static Sepa::errorMsgIBAN(int $iError) : string
-
-```
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `iError` | **int**  | the errorcode |
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepa)
-
----
-### errorMsgTxInf
-Message to the given transaction info errorcode.
-
-```php
-public static Sepa::errorMsgTxInf(int $iError, string $strLF = PHP_EOL) : string
-
-```
-Since a transaction info can contain multiple errors, the result may contain more than
-one message separated by a separator. <br/>
-The separator can be specified  to fullfill different output targets. Default value is a linefeed.
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `iError` | **int**  | the errorcode |
-| `strLF` | **string**  | Separator for multiple errors (default: PHP_EOL; posible values: '&lt;br/&gt;', ';', ...) |
 
 **Return Type:** *string*
 
