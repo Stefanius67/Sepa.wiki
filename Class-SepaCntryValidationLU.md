@@ -6,14 +6,14 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 **Validation class for luxembourgian IBAN and CI.**
 
-<h4> Valid testvalues </h4>
+#### Valid testvalues
 <table><tbody>
 <tr><td>   IBAN   </td><td> LU28 0019 4006 4475 0000 </td></tr>
 <tr><td>   BIC    </td><td> BSUILULLREG </td></tr>
 <tr><td>   CI     </td><td> ??? </td></tr>
 </tbody></table>
 
-<h4> IBAN format </h4>
+#### IBAN format
 <b> CCpp bbbk kkkk kkkk kkkk k </b>
 <table><tbody>
 <tr><td>   CC     </td><td> ISO Country Code </td></tr>
@@ -24,7 +24,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 Length: 20
 
-<h4> CI format </h4>
+#### CI format
 <b> CCpp ZZZ 0nnnnnnnnnnnnnnnnnn </b>
 <table><tbody>
 <tr><td>   C      </td><td> ISO Country Code </td></tr>
@@ -47,7 +47,6 @@ Length: 26
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |Create instance of luxembourgian validation.|
-| [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
 | [validateIBAN](#validateiban) |Validates given IBAN.|
@@ -76,23 +75,6 @@ public SepaCntryValidationLU::__construct(string $strCntry)
 
 ## Inherited methods
 
-### getLastCheckSum
-Return last calculated checksum.
-
-```php
-public SepaCntryValidationBase::getLastCheckSum() : string
-
-```
-This method is only for test purposes.
-
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepacntryvalidationlu)
-
----
 ### validateBIC
 Validates given BIC.
 

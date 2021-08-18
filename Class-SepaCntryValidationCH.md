@@ -6,14 +6,14 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 **Validation class for swiss IBAN and CI**
 
-<h4> Valid testvalues </h4>
+#### Valid testvalues
 <table><tbody>
 <tr><td>   IBAN   </td><td> CH18 0483 5029 8829 8100 0 </td></tr>
 <tr><td>   BIC    </td><td> CRESCHZZ80A </td></tr>
 <tr><td>   CI     </td><td> CH51 ZZZ 12345678901 </td></tr>
 </tbody></table>
 
-<h4> IBAN format </h4>
+#### IBAN format
 <b> CCpp bbbb bkkk kkkk kkkk k </b>
 <table><tbody>
 <tr><td>   CC     </td><td> ISO Country Code </td></tr>
@@ -24,7 +24,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 Length: 21
 
-<h4> CI format </h4>
+#### CI format
 <b> CCpp ZZZ nnnnnnnnnnnn </b>
 <table><tbody>
 <tr><td>   C      </td><td> ISO Country Code </td></tr>
@@ -46,7 +46,6 @@ Length: 18
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |Create instance of swiss validation.|
-| [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
 | [validateIBAN](#validateiban) |Validates given IBAN.|
@@ -75,23 +74,6 @@ public SepaCntryValidationCH::__construct(string $strCntry)
 
 ## Inherited methods
 
-### getLastCheckSum
-Return last calculated checksum.
-
-```php
-public SepaCntryValidationBase::getLastCheckSum() : string
-
-```
-This method is only for test purposes.
-
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepacntryvalidationch)
-
----
 ### validateBIC
 Validates given BIC.
 

@@ -11,7 +11,7 @@ Full name:     **\SKien\Sepa\Sepa**
 <li> Direct Debit Initiation (CDD; pain.008.002.02.xsd) </li>
 </ul>
 
-<h4> Main class of the package </h4>
+#### Main class of the package
 This class containins some global constants, support for country specific
 validation of IBAN / BIC / CI and language support for the generated
 error messages.

@@ -6,14 +6,14 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 **Validation class for great britain IBAN and CI**
 
-<h4> Valid testvalues </h4>
+#### Valid testvalues
 <table><tbody>
 <tr><td>   IBAN   </td><td> GB29 NWBK 6016 1331 9268 19 </td></tr>
 <tr><td>   BIC    </td><td> BKENGB54XXX </td></tr>
 <tr><td>   CI     </td><td> GB26 ZZZ SDD BKEN 000000012345678901234 </td></tr>
 </tbody></table>
 
-<h4> IBAN format </h4>
+#### IBAN format
 <b> CCpp bbbb bsss sskk kkkk kkkk kPP </b>
 <table><tbody>
 <tr><td>   CC     </td><td> ISO Country Code </td></tr>
@@ -25,7 +25,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 Length: 22
 
-<h4> CI format </h4>
+#### CI format
  The UK has chosen to develop a Creditor Identifier specifically for
  the SDD Schemes, based on the format set out in the SDD Scheme Rulebooks
  and Implementation Guides. Called the UK SEPA CI it is structured as follows:
@@ -54,7 +54,6 @@ Length: 35
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |Create instance of validation for great britain.|
-| [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
 | [validateIBAN](#validateiban) |Validates given IBAN.|
@@ -83,23 +82,6 @@ public SepaCntryValidationGB::__construct(string $strCntry)
 
 ## Inherited methods
 
-### getLastCheckSum
-Return last calculated checksum.
-
-```php
-public SepaCntryValidationBase::getLastCheckSum() : string
-
-```
-This method is only for test purposes.
-
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepacntryvalidationgb)
-
----
 ### validateBIC
 Validates given BIC.
 

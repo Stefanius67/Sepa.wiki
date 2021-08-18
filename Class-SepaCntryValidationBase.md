@@ -33,7 +33,6 @@ order to map this rule.
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |Create instance of validation.|
-| [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
 | [validateIBAN](#validateiban) |Validates given IBAN.|
@@ -55,23 +54,6 @@ for validation for a given country.
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `strCntry` | **string** | 2 sign country code |
-
-
-[[go to top]](#sepacntryvalidationbase)
-
----
-### getLastCheckSum
-Return last calculated checksum.
-
-```php
-public SepaCntryValidationBase::getLastCheckSum() : string
-
-```
-This method is only for test purposes.
-
-
-**Return Type:** *string*
-
 
 
 [[go to top]](#sepacntryvalidationbase)

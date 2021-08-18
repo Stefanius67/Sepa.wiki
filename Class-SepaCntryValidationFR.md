@@ -6,14 +6,14 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 **Validation class for french IBAN and CI**
 
-<h4> Valid testvalues </h4>
+#### Valid testvalues
 <table><tbody>
 <tr><td>   IBAN   </td><td> FR14 2004 1010 0505 0001 3M02 606 </td></tr>
 <tr><td>   BIC    </td><td> PARBFRPP757 </td></tr>
 <tr><td>   CI     </td><td> FR72 ZZZ 123456 </td></tr>
 </tbody></table>
 
-<h4> IBAN format </h4>
+#### IBAN format
 <b> CCpp bbbb bsss sskk kkkk kkkk kPP </b>
 <table><tbody>
 <tr><td>   CC     </td><td> ISO Country Code </td></tr>
@@ -26,7 +26,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 Length: 27
 
-<h4> CI format </h4>
+#### CI format
  The SEPA Identifier for creditors located in France is called
  'Identifiant Créancier SEPA' or 'ICS'. The Creditor Identifier
  (CI) has a total length of 13 characters. The country specific
@@ -54,7 +54,6 @@ Length: 13
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |Create instance of french validation.|
-| [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
 | [validateIBAN](#validateiban) |Validates given IBAN.|
@@ -83,23 +82,6 @@ public SepaCntryValidationFR::__construct(string $strCntry)
 
 ## Inherited methods
 
-### getLastCheckSum
-Return last calculated checksum.
-
-```php
-public SepaCntryValidationBase::getLastCheckSum() : string
-
-```
-This method is only for test purposes.
-
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepacntryvalidationfr)
-
----
 ### validateBIC
 Validates given BIC.
 

@@ -6,14 +6,14 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 **Validation class for belgian IBAN and CI**
 
-<h4> Valid testvalues </h4>
+#### Valid testvalues
 <table><tbody>
 <tr><td>   IBAN   </td><td> BE68 5390 0754 7034 </td></tr>
 <tr><td>   BIC    </td><td> JCAEBE9AXXX </td></tr>
 <tr><td>   CI     </td><td> BE69 ZZZ 050 D 000000008 / BE68 ZZZ 0123456789 </td></tr>
 </tbody></table>
 
-<h4> IBAN format </h4>
+#### IBAN format
 <b> CCpp bbbk kkkk kkPP </b>
 <table><tbody>
 <tr><td>   CC     </td><td> ISO Country Code </td></tr>
@@ -25,7 +25,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 Length: 16
 
-<h4> CI format </h4>
+#### CI format
 See method SepaCntryValidationBE::validateCI()
 
 
@@ -37,7 +37,6 @@ See method SepaCntryValidationBE::validateCI()
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |Create instance of belgian validation.|
-| [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI for belgium.|
 | [validateIBAN](#validateiban) |Validates given IBAN.|
@@ -69,7 +68,7 @@ Validates given CI for belgium.
 public SepaCntryValidationBE::validateCI(string $strCI) : int
 
 ```
-<h4> When the Creditor has an 'Enterprise Number' </h4>
+#### When the Creditor has an 'Enterprise Number'
 <b> CCpp ZZZ nnnnnnnnnn </b>
 <table><tbody>
 <tr><td>   C     </td><td> ISO Country Code </td></tr>
@@ -86,7 +85,7 @@ It is called the 'Enterprise Number' (this number is also used as the VAT
 Number by the company).
 </i>
 
-<h4> When the Creditor does not have an 'Enterprise Number' </h4>
+#### When the Creditor does not have an 'Enterprise Number'
 <b> CCpp ZZZ bbbDnnnnnnnnn </b>
 <table><tbody>
 <tr><td>   C     </td><td> ISO Country Code </td></tr>
@@ -120,23 +119,6 @@ OK ( 0 ) or errorcode
 
 ## Inherited methods
 
-### getLastCheckSum
-Return last calculated checksum.
-
-```php
-public SepaCntryValidationBase::getLastCheckSum() : string
-
-```
-This method is only for test purposes.
-
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepacntryvalidationbe)
-
----
 ### validateBIC
 Validates given BIC.
 

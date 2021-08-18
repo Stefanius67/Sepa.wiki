@@ -13,7 +13,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 <tr><td>   CI     </td><td> AT61 ZZZ 01234567890 </td></tr>
 </tbody></table>
 
-<h4> IBAN format </h4>
+#### IBAN format
 <b> CCpp bbbb bkkk kkkk kkkk k </b>
 <table><tbody>
 <tr><td>   CC     </td><td> ISO Country Code </td></tr>
@@ -24,7 +24,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 Length: 20
 
-<h4> CI format </h4>
+#### CI format
 <b> CCpp ZZZ 0nnnnnnnnnn </b>
 <table><tbody>
 <tr><td>   C      </td><td> ISO Country Code </td></tr>
@@ -47,7 +47,6 @@ Length: 18
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |Create instance of austrian validation.|
-| [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
 | [validateIBAN](#validateiban) |Validates given IBAN.|
@@ -76,23 +75,6 @@ public SepaCntryValidationAT::__construct(string $strCntry)
 
 ## Inherited methods
 
-### getLastCheckSum
-Return last calculated checksum.
-
-```php
-public SepaCntryValidationBase::getLastCheckSum() : string
-
-```
-This method is only for test purposes.
-
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepacntryvalidationat)
-
----
 ### validateBIC
 Validates given BIC.
 

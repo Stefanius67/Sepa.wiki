@@ -6,14 +6,14 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 **Validation class for estonian IBAN and CI**
 
-<h4> Valid testvalues </h4>
+#### Valid testvalues
 <table><tbody>
 <tr><td>   IBAN   </td><td> EE38 2200 2210 2014 5685 </td></tr>
 <tr><td>   BIC    </td><td> RIKOEE22CBC </td></tr>
 <tr><td>   CI     </td><td> EE43 ZZZ EE 00012345678 </td></tr>
 </tbody></table>
 
-<h4> IBAN format </h4>
+#### IBAN format
 <b> CCpp bbss kkkk kkkk kkkP </b>
 <table><tbody>
 <tr><td>   CC     </td><td> ISO Country Code </td></tr>
@@ -26,7 +26,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 Length: 20
 
-<h4> CI format </h4>
+#### CI format
 <b> CCpp ZZZ cc nnnnnnnnnnn </b>
 <table><tbody>
 <tr><td>   C      </td><td> ISO Country Code </td></tr>
@@ -49,7 +49,6 @@ Length: 20
 | Method | Description |
 |:---  |:---         |
 | [__construct](#__construct) |Create instance of estonian validation.|
-| [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
 | [validateIBAN](#validateiban) |Validates given IBAN.|
@@ -78,23 +77,6 @@ public SepaCntryValidationEE::__construct(string $strCntry)
 
 ## Inherited methods
 
-### getLastCheckSum
-Return last calculated checksum.
-
-```php
-public SepaCntryValidationBase::getLastCheckSum() : string
-
-```
-This method is only for test purposes.
-
-
-**Return Type:** *string*
-
-
-
-[[go to top]](#sepacntryvalidationee)
-
----
 ### validateBIC
 Validates given BIC.
 
