@@ -18,7 +18,7 @@ Full name:     **\SKien\Sepa\SepaPmtInf**
 | [__construct](#__construct) |Creating SEPA Payment Instruction Info (PII).|
 | [addTransaction](#addtransaction) |Add a transaction.|
 | [errorMsg](#errormsg) |Get the error message for given error code.|
-| [fromArray](#fromarray) |Set properties through associative array ```php   $aPPI = [       'strName' => <name>,       'strCI' => <CI>,       'strIBAN' => <IBAN>,       'strBIC' => <BIC>,       'strSeqType' => Sepa::SEQ_xxx,   ]; ```|
+| [fromArray](#fromarray) |Set properties through associative array.|
 | [getBIC](#getbic) |Get BIC.|
 | [getCI](#getci) |Get CI (Creditor Scheme Identification).|
 | [getCollectionDate](#getcollectiondate) |Get the collection date.|
@@ -105,7 +105,12 @@ Default value is a linefeed.
 
 ---
 ### fromArray
-Set properties through associative array
+Set properties through associative array.
+
+```php
+public SepaPmtInf::fromArray(string[] $aProperties) : void
+
+```
 ```php
   $aPPI = [
       'strName' => <name>,
@@ -115,12 +120,6 @@ Set properties through associative array
       'strSeqType' => Sepa::SEQ_xxx,
   ];
 ```
-
-```php
-public SepaPmtInf::fromArray(string[] $aProperties) : void
-
-```
-
 
 **Parameters:**
 
