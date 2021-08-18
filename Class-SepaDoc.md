@@ -23,7 +23,7 @@ Full name:     **\SKien\Sepa\SepaDoc**
 | [getInvalidCount](#getinvalidcount) |Get the count of invalid transactions passed.|
 | [getTxCount](#gettxcount) |Count of valid transactions.|
 | [getType](#gettype) |Return the type.|
-| [output](#output) |Outputs the generated SEPA document as XML-File.|
+| [output](#output) |Outputs the generated SEPA document as XML-File through the browser.|
 
 ## Methods
 
@@ -183,18 +183,19 @@ public SepaDoc::getType() : string
 
 ---
 ### output
-Outputs the generated SEPA document as XML-File.
+Outputs the generated SEPA document as XML-File through the browser.
 
 ```php
 public SepaDoc::output(string $strName, string $strTarget = 'attachment') : void
 
 ```
-Set the HTTP header and echo the generated content. <br/>
 > - To save the XML file direct anywhere on the server, use the `DOMDocument::save()` method.<br/>
 > - To save the XML file in a database use the `DOMDocument::saveXML()` method.<br/>
 
-The target should always be 'attachment' (default). For test purposes you can change it
-to 'inline' to display the XML inside of the browser rather than save it to a file.
+The target should always be 'attachment' (<i>indicating it should be downloaded; most browsers
+presenting a 'Save as' dialog, prefilled with the value of the filename parameter</i>). <br/>
+For test purposes you can change it to 'inline' to display the XML inside of the browser
+rather than save it to a file.
 
 **Parameters:**
 

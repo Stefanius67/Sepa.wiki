@@ -5,11 +5,8 @@ Full name:     **\SKien\Sepa\SepaPmtInf**
 
 ### Class representing Payment Instruction Info (PII)
 
-uses helpers and const from trait SepaHelper
 
 
-**See Also:**
-- [\SKien\Sepa\SepaHelper](Class-SepaHelper)
 
 
 
@@ -18,35 +15,34 @@ uses helpers and const from trait SepaHelper
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |creating SEPA Payment Instruction Info (PII)|
-| [addTransaction](#addtransaction) |create transaction|
-| [calc](#calc) |calculate transactioncount and controlsum for PII and update overall in parent doc|
-| [errorMsg](#errormsg) |get error message for error code|
-| [getBIC](#getbic) |get BIC|
-| [getCI](#getci) |get CI (Creditor Scheme Identification)|
-| [getCollectionDate](#getcollectiondate) |get collectiondate.|
-| [getIBAN](#getiban) |get IBAN|
-| [getId](#getid) |Return the ID|
-| [getName](#getname) |get full name (lastname, firstname; company name; ...)|
-| [getSeqType](#getseqtype) |get sequence type (Sepa::FRST, Sepa::SEQ_RECURRENT, Sepa::SEQ_ONE_OFF, Sepa::SEQ_FINAL)|
-| [setBIC](#setbic) |set BIC|
-| [setCI](#setci) |set CI (Creditor Scheme Identification)|
+| [__construct](#__construct) |Creating SEPA Payment Instruction Info (PII).|
+| [addTransaction](#addtransaction) |Add a transaction.|
+| [errorMsg](#errormsg) |Get the error message for given error code.|
+| [getBIC](#getbic) |Get BIC.|
+| [getCI](#getci) |Get CI (Creditor Scheme Identification).|
+| [getCollectionDate](#getcollectiondate) |Get the collection date.|
+| [getIBAN](#getiban) |Get IBAN.|
+| [getId](#getid) |Return the internal unique ID.|
+| [getName](#getname) |Get full name (lastname, firstname; company name; ...).|
+| [getSeqType](#getseqtype) |Get sequence type (Sepa::FRST, Sepa::SEQ_RECURRENT, Sepa::SEQ_ONE_OFF, Sepa::SEQ_FINAL).|
+| [setBIC](#setbic) |Set BIC.|
+| [setCI](#setci) |Sset CI (Creditor Scheme Identification).|
 | [setCtrlSumNode](#setctrlsumnode) |Set the xml node containing control sum.|
-| [setIBAN](#setiban) |set IBAN|
-| [setName](#setname) |set full name (lastname, firstname; company name; ...)|
-| [setSeqType](#setseqtype) |set sequence type (Sepa::FRST, Sepa::SEQ_RECURRENT, Sepa::SEQ_ONE_OFF, Sepa::SEQ_FINAL)|
+| [setIBAN](#setiban) |Set IBAN.|
+| [setName](#setname) |Set full name (lastname, firstname; company name; ...).|
+| [setSeqType](#setseqtype) |Set sequence type (Sepa::FRST, Sepa::SEQ_RECURRENT, Sepa::SEQ_ONE_OFF, Sepa::SEQ_FINAL).|
 | [setTxCountNode](#settxcountnode) |Set the xml node containing transactions count.|
-| [validate](#validate) |validate object|
+| [validate](#validate) |Validate the object.|
 
 ## Methods
 
 ### __construct
-creating SEPA Payment Instruction Info (PII)
+Creating SEPA Payment Instruction Info (PII).
 
 ```php
 public SepaPmtInf::__construct(\SKien\Sepa\SepaDoc $sepaDoc)
 ```
-store parent doc and generate unique id
+
 
 **Parameters:**
 
@@ -59,13 +55,14 @@ store parent doc and generate unique id
 
 ---
 ### addTransaction
-create transaction
+Add a transaction.
 
 ```php
 public SepaPmtInf::addTransaction(\SKien\Sepa\SepaTxInf $oTxInf) : int
 
 ```
-
+<b>Important:</b><br/>
+The PPI <b>must</b> be attached to the SepaDoc <b>before</b> the first transaktion is added!
 
 **Parameters:**
 
@@ -75,45 +72,29 @@ public SepaPmtInf::addTransaction(\SKien\Sepa\SepaTxInf $oTxInf) : int
 
 **Return Type:** *int*
 
-
-
-[[go to top]](#sepapmtinf)
-
----
-### calc
-calculate transactioncount and controlsum for PII and update overall in parent doc
-
-```php
-public SepaPmtInf::calc(float $dblValue) : void
-
-```
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `dblValue` | **float**  |  |
-
+Sepa::OK or error code
 
 [[go to top]](#sepapmtinf)
 
 ---
 ### errorMsg
-get error message for error code
+Get the error message for given error code.
 
 ```php
 public SepaPmtInf::errorMsg(int $iError, string $strLF = PHP_EOL) : string
 
 ```
-
+Since a payment info can contain multiple errors, the result may contain more than
+one message separated by a separator. <br/>
+The separator can be specified to meet the needs of different output destinations.
+Default value is a linefeed.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iError` | **int**  |  |
-| `strLF` | **string**  | Separator for multi errors (default: PHP_EOL; posible values: '<br />', '; ', ...) |
+| `iError` | **int**  | the errorcode |
+| `strLF` | **string**  | Separator for multiple errors (default: PHP_EOL; posible values: '&lt;br/&gt;', ';', ...) |
 
 **Return Type:** *string*
 
@@ -123,7 +104,7 @@ public SepaPmtInf::errorMsg(int $iError, string $strLF = PHP_EOL) : string
 
 ---
 ### getBIC
-get BIC
+Get BIC.
 
 ```php
 public SepaPmtInf::getBIC() : string
@@ -140,7 +121,7 @@ public SepaPmtInf::getBIC() : string
 
 ---
 ### getCI
-get CI (Creditor Scheme Identification)
+Get CI (Creditor Scheme Identification).
 
 ```php
 public SepaPmtInf::getCI() : string
@@ -157,7 +138,7 @@ public SepaPmtInf::getCI() : string
 
 ---
 ### getCollectionDate
-get collectiondate.
+Get the collection date.
 
 ```php
 public SepaPmtInf::getCollectionDate() : string
@@ -174,7 +155,7 @@ public SepaPmtInf::getCollectionDate() : string
 
 ---
 ### getIBAN
-get IBAN
+Get IBAN.
 
 ```php
 public SepaPmtInf::getIBAN() : string
@@ -191,7 +172,7 @@ public SepaPmtInf::getIBAN() : string
 
 ---
 ### getId
-Return the ID
+Return the internal unique ID.
 
 ```php
 public SepaPmtInf::getId() : string
@@ -208,7 +189,7 @@ public SepaPmtInf::getId() : string
 
 ---
 ### getName
-get full name (lastname, firstname; company name; ...)
+Get full name (lastname, firstname; company name; ...).
 
 ```php
 public SepaPmtInf::getName() : string
@@ -225,7 +206,7 @@ public SepaPmtInf::getName() : string
 
 ---
 ### getSeqType
-get sequence type (Sepa::FRST, Sepa::SEQ_RECURRENT, Sepa::SEQ_ONE_OFF, Sepa::SEQ_FINAL)
+Get sequence type (Sepa::FRST, Sepa::SEQ_RECURRENT, Sepa::SEQ_ONE_OFF, Sepa::SEQ_FINAL).
 
 ```php
 public SepaPmtInf::getSeqType() : string
@@ -242,7 +223,7 @@ public SepaPmtInf::getSeqType() : string
 
 ---
 ### setBIC
-set BIC
+Set BIC.
 
 ```php
 public SepaPmtInf::setBIC(string $strBIC) : void
@@ -261,7 +242,7 @@ public SepaPmtInf::setBIC(string $strBIC) : void
 
 ---
 ### setCI
-set CI (Creditor Scheme Identification)
+Sset CI (Creditor Scheme Identification).
 
 ```php
 public SepaPmtInf::setCI(string $strCI) : void
@@ -299,7 +280,7 @@ public SepaPmtInf::setCtrlSumNode(\DOMElement $xmlNode) : void
 
 ---
 ### setIBAN
-set IBAN
+Set IBAN.
 
 ```php
 public SepaPmtInf::setIBAN(string $strIBAN) : void
@@ -318,7 +299,7 @@ public SepaPmtInf::setIBAN(string $strIBAN) : void
 
 ---
 ### setName
-set full name (lastname, firstname; company name; ...)
+Set full name (lastname, firstname; company name; ...).
 
 ```php
 public SepaPmtInf::setName(string $strName) : void
@@ -337,7 +318,7 @@ public SepaPmtInf::setName(string $strName) : void
 
 ---
 ### setSeqType
-set sequence type (Sepa::FRST, Sepa::SEQ_RECURRENT, Sepa::SEQ_ONE_OFF, Sepa::SEQ_FINAL)
+Set sequence type (Sepa::FRST, Sepa::SEQ_RECURRENT, Sepa::SEQ_ONE_OFF, Sepa::SEQ_FINAL).
 
 ```php
 public SepaPmtInf::setSeqType(string $strSeqType) : void
@@ -375,18 +356,18 @@ public SepaPmtInf::setTxCountNode(\DOMElement $xmlNode) : void
 
 ---
 ### validate
-validate object
+Validate the object.
 
 ```php
 public SepaPmtInf::validate() : int
 
 ```
-
+Call `errorMsg()` to get coresponding text message.
 
 
 **Return Type:** *int*
 
-errorcode (call errorMsg() to get coresponding text message)
+errorcode
 
 [[go to top]](#sepapmtinf)
 
