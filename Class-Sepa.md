@@ -3,7 +3,7 @@ Full name:     **\SKien\Sepa\Sepa**
 
 ---
 
-**Package to create sepa-xml File**
+**Package to create sepa-xml File.**
 
 #### Providing
 <ul>
@@ -82,7 +82,6 @@ error messages.
 | Method | Description |
 |:---  |:---         |
 | [addValidation](#addvalidation) |Add validation to the package.|
-| [checkValidation](#checkvalidation) |Check, if validation level is set.|
 | [errorMsg](#errormsg) |Message to given BIC errorcode|
 | [errorMsgBIC](#errormsgbic) |Message to given BIC errorcode|
 | [errorMsgCI](#errormsgci) |Message to given CI errorcode|
@@ -95,7 +94,7 @@ error messages.
 | [setValidationLevel](#setvalidationlevel) |Set the validation level.|
 | [validateBIC](#validatebic) |validates given BIC.|
 | [validateCI](#validateci) |validates given CI (Creditor Scheme Identification).|
-| [validateIBAN](#validateiban) |validates given IBAN.|
+| [validateIBAN](#validateiban) |Validates given IBAN.|
 
 ## Methods
 
@@ -112,30 +111,8 @@ PHP class $strValidationClass must inmplement the SepaCntryValidation interface.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strCntry` | **string** |  |
-| `strValidationClass` | **string** |  |
-
-
-[[go to top]](#sepa)
-
----
-### checkValidation
-Check, if validation level is set.
-
-```php
-public static Sepa::checkValidation(int $wValidation) : bool
-
-```
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `wValidation` | **int** |  |
-
-**Return Type:** *bool*
-
+| `strCntry` | **string**  |  |
+| `strValidationClass` | **string**  |  |
 
 
 [[go to top]](#sepa)
@@ -154,7 +131,7 @@ public static Sepa::errorMsg(int $iError) : string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iError` | **int** |  |
+| `iError` | **int**  |  |
 
 **Return Type:** *string*
 
@@ -176,7 +153,7 @@ public static Sepa::errorMsgBIC(int $iError) : string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iError` | **int** |  |
+| `iError` | **int**  |  |
 
 **Return Type:** *string*
 
@@ -198,7 +175,7 @@ public static Sepa::errorMsgCI(int $iError) : string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iError` | **int** |  |
+| `iError` | **int**  |  |
 
 **Return Type:** *string*
 
@@ -220,7 +197,7 @@ public static Sepa::errorMsgIBAN(int $iError) : string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iError` | **int** |  |
+| `iError` | **int**  |  |
 
 **Return Type:** *string*
 
@@ -242,8 +219,8 @@ public static Sepa::errorMsgPmtInf(int $iError, string $strLF = PHP_EOL) : strin
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iError` | **int** |  |
-| `strLF` | **string** | Separator for multi errors (default: PHP_EOL; posible values: '<br />', '; ', ...) |
+| `iError` | **int**  |  |
+| `strLF` | **string**  | Separator for multi errors (default: PHP_EOL; posible values: '<br />', '; ', ...) |
 
 **Return Type:** *string*
 
@@ -265,8 +242,8 @@ public static Sepa::errorMsgTxInf(int $iError, string $strLF = PHP_EOL) : string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iError` | **int** |  |
-| `strLF` | **string** | Separator for multi errors (default: PHP_EOL; posible values: '<br />', '; ', ...) |
+| `iError` | **int**  |  |
+| `strLF` | **string**  | Separator for multi errors (default: PHP_EOL; posible values: '<br />', '; ', ...) |
 
 **Return Type:** *string*
 
@@ -302,7 +279,7 @@ public static Sepa::loadErrorMsg(string $strFilename = 'sepa_error.json') : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strFilename` | **string** |  |
+| `strFilename` | **string**  |  |
 
 
 [[go to top]](#sepa)
@@ -344,7 +321,7 @@ or:
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `wValidation` | **int** |  |
+| `wValidation` | **int**  |  |
 
 
 [[go to top]](#sepa)
@@ -357,13 +334,14 @@ validates given BIC.
 public static Sepa::validateBIC(string& $strBIC) : int
 
 ```
-
+If the passed value contains any leading/trailing or formating spaces, they all
+will be removed.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strBIC` | **string** |  |
+| `strBIC` | **string**  *(Ref.)*  | BIC to validate |
 
 **Return Type:** *int*
 
@@ -379,13 +357,14 @@ validates given CI (Creditor Scheme Identification).
 public static Sepa::validateCI(string& $strCI) : int
 
 ```
-
+If the passed value contains any leading/trailing or formating spaces, they all
+will be removed.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strCI` | **string** |  |
+| `strCI` | **string**  *(Ref.)*  | CI to validate |
 
 **Return Type:** *int*
 
@@ -395,19 +374,20 @@ OK ( 0 ) or errorcode
 
 ---
 ### validateIBAN
-validates given IBAN.
+Validates given IBAN.
 
 ```php
 public static Sepa::validateIBAN(string& $strIBAN) : int
 
 ```
-
+If the passed value contains any leading/trailing or formating spaces, they all
+will be removed.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strIBAN` | **string** |  |
+| `strIBAN` | **string**  *(Ref.)*  | IBAN to validate |
 
 **Return Type:** *int*
 

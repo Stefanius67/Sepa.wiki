@@ -35,7 +35,7 @@ public SepaCntryValidation::__construct(string $strCntry)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strCntry` | **string** | 2 sign country code (ISO 3166-1) |
+| `strCntry` | **string**  | 2 sign country code (ISO 3166-1) |
 
 
 [[go to top]](#sepacntryvalidation)
@@ -54,7 +54,7 @@ public SepaCntryValidation::validateBIC(string $strBIC) : int
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strBIC` | **string** |  |
+| `strBIC` | **string**  | BIC to validate |
 
 **Return Type:** *int*
 
@@ -76,7 +76,7 @@ public SepaCntryValidation::validateCI(string $strCI) : int
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strCI` | **string** |  |
+| `strCI` | **string**  | CI to validate |
 
 **Return Type:** *int*
 
@@ -98,7 +98,7 @@ public SepaCntryValidation::validateIBAN(string $strIBAN) : int
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strIBAN` | **string** |  |
+| `strIBAN` | **string**  | IBAN to validate |
 
 **Return Type:** *int*
 

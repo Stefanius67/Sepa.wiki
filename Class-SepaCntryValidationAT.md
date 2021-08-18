@@ -65,7 +65,7 @@ public SepaCntryValidationAT::__construct(string $strCntry)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strCntry` | **string** | 2 sign country code |
+| `strCntry` | **string**  | 2 sign country code |
 
 
 [[go to top]](#sepacntryvalidationat)
@@ -82,7 +82,7 @@ Validates given BIC.
 public SepaCntryValidationBase::validateBIC(string $strBIC) : int
 
 ```
-<b> ISO 9362 </b></br>
+Follows <b> ISO 9362 </b><br/>
 as far as I have determined, the format of the BIC is uniform within
 the participating countries for SEPA.
 
@@ -90,7 +90,7 @@ the participating countries for SEPA.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strBIC` | **string** |  |
+| `strBIC` | **string**  | BIC to validate |
 
 **Return Type:** *int*
 
@@ -119,7 +119,7 @@ NOTE: the CBC is not taken into account when calculating the checksum!
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strCI` | **string** |  |
+| `strCI` | **string**  | CI to validate |
 
 **Return Type:** *int*
 
@@ -151,7 +151,7 @@ public SepaCntryValidationBase::validateIBAN(string $strIBAN) : int
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strIBAN` | **string** |  |
+| `strIBAN` | **string**  | IBAN to validate |
 
 **Return Type:** *int*
 

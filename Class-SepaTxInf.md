@@ -56,7 +56,7 @@ public SepaTxInf::__construct(string $type)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `type` | **string** | (Sepa::CDD or Sepa::CCT) |
+| `type` | **string**  | (Sepa::CDD or Sepa::CCT) |
 
 
 [[go to top]](#sepatxinf)
@@ -75,8 +75,8 @@ There can be multiple errors on one single transaction.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iError` | **int** |  |
-| `strLF` | **string** | Separator for multi errors (default: PHP_EOL; posible values: '<br />', '; ', ...) |
+| `iError` | **int**  |  |
+| `strLF` | **string**  | Separator for multi errors (default: PHP_EOL; posible values: '<br />', '; ', ...) |
 
 **Return Type:** *string*
 
@@ -98,7 +98,7 @@ public SepaTxInf::fromArray(string[] $aProperties) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `aProperties` | **string[]** |  |
+| `aProperties` | **string[]**  |  |
 
 
 [[go to top]](#sepatxinf)
@@ -287,7 +287,7 @@ public SepaTxInf::setBIC(string $strBIC) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strBIC` | **string** |  |
+| `strBIC` | **string**  |  |
 
 
 [[go to top]](#sepatxinf)
@@ -306,7 +306,7 @@ public SepaTxInf::setDateOfSignature(mixed $DateOfSignature) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `DateOfSignature` | **mixed** | may be string (format YYYY-MM-DD), int (unixtimestamp) or DateTime - object |
+| `DateOfSignature` | **mixed**  | may be string (format YYYY-MM-DD), int (unixtimestamp) or DateTime - object |
 
 
 [[go to top]](#sepatxinf)
@@ -325,7 +325,7 @@ public SepaTxInf::setDescription(string $strDescription) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strDescription` | **string** |  |
+| `strDescription` | **string**  |  |
 
 
 [[go to top]](#sepatxinf)
@@ -344,7 +344,7 @@ public SepaTxInf::setIBAN(string $strIBAN) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strIBAN` | **string** |  |
+| `strIBAN` | **string**  |  |
 
 
 [[go to top]](#sepatxinf)
@@ -363,7 +363,7 @@ public SepaTxInf::setMandateId(string $strMandateId) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strMandateId` | **string** |  |
+| `strMandateId` | **string**  |  |
 
 
 [[go to top]](#sepatxinf)
@@ -382,7 +382,7 @@ public SepaTxInf::setName(string $strName) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strName` | **string** |  |
+| `strName` | **string**  |  |
 
 
 [[go to top]](#sepatxinf)
@@ -401,7 +401,7 @@ public SepaTxInf::setPaymentId(string $strPaymentId) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strPaymentId` | **string** |  |
+| `strPaymentId` | **string**  |  |
 
 
 [[go to top]](#sepatxinf)
@@ -420,7 +420,7 @@ public SepaTxInf::setUltimateName(string $strUltimateName) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strUltimateName` | **string** |  |
+| `strUltimateName` | **string**  |  |
 
 
 [[go to top]](#sepatxinf)
@@ -439,7 +439,7 @@ public SepaTxInf::setValue(float $dblValue) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `dblValue` | **float** |  |
+| `dblValue` | **float**  |  |
 
 
 [[go to top]](#sepatxinf)

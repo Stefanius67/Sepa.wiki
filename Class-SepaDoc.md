@@ -44,7 +44,7 @@ public SepaDoc::__construct(string $type)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `type` | **string** | type of transaction: Credit Transfer Transaction (SepaHelper::CCT) or Direct Debit Transaction (SepaHelper::CDD) |
+| `type` | **string**  | type of transaction: Credit Transfer Transaction (SepaHelper::CCT) or Direct Debit Transaction (SepaHelper::CDD) |
 
 
 [[go to top]](#sepadoc)
@@ -64,7 +64,7 @@ one SEPA document may contains multiple PII
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oPmtInf` | **\SKien\Sepa\SepaPmtInf** |  |
+| `oPmtInf` | **\SKien\Sepa\SepaPmtInf**  |  |
 
 **Return Type:** *int*
 
@@ -86,7 +86,7 @@ public SepaDoc::calc(float $dblValue) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `dblValue` | **float** |  |
+| `dblValue` | **float**  |  |
 
 
 [[go to top]](#sepadoc)
@@ -105,7 +105,7 @@ public SepaDoc::createGroupHeader(string $strName) : string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strName` | **string** | name to use in header |
+| `strName` | **string**  | name to use in header |
 
 **Return Type:** *string*
 
@@ -226,8 +226,8 @@ Set the HTTP header and echo the generated content.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strName` | **string** | output filename |
-| `strTarget` | **string** | target (default: 'attachment') |
+| `strName` | **string**  | output filename |
+| `strTarget` | **string**  | target (default: 'attachment') |
 
 
 [[go to top]](#sepadoc)

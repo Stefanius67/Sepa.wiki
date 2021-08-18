@@ -26,7 +26,8 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 Length: 16
 
 #### CI format
-See method SepaCntryValidationBE::validateCI()
+Belgium has a more complex format for the CI. For more information
+see method SepaCntryValidationBE::validateCI()
 
 
 
@@ -55,7 +56,7 @@ public SepaCntryValidationBE::__construct(string $strCntry)
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strCntry` | **string** | 2 sign country code |
+| `strCntry` | **string**  | 2 sign country code |
 
 
 [[go to top]](#sepacntryvalidationbe)
@@ -68,7 +69,10 @@ Validates given CI for belgium.
 public SepaCntryValidationBE::validateCI(string $strCI) : int
 
 ```
-#### When the Creditor has an 'Enterprise Number'
+In Belgium there are two different formats for the CI, depending on whether the holder
+has an 'Enterprise' number or not
+
+#### 1. When the Creditor has an 'Enterprise Number'
 <b> CCpp ZZZ nnnnnnnnnn </b>
 <table><tbody>
 <tr><td>   C     </td><td> ISO Country Code </td></tr>
@@ -82,10 +86,10 @@ Length: 17
 <i>
 For the national identifier 10 numeric positions fixed length are used.
 It is called the 'Enterprise Number' (this number is also used as the VAT
-Number by the company).
+number by the company).
 </i>
 
-#### When the Creditor does not have an 'Enterprise Number'
+#### 2. When the Creditor does not have an 'Enterprise Number'
 <b> CCpp ZZZ bbbDnnnnnnnnn </b>
 <table><tbody>
 <tr><td>   C     </td><td> ISO Country Code </td></tr>
@@ -106,7 +110,7 @@ The differentiation between the two formats is done through the length!
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strCI` | **string** |  |
+| `strCI` | **string**  |  |
 
 **Return Type:** *int*
 
@@ -126,7 +130,7 @@ Validates given BIC.
 public SepaCntryValidationBase::validateBIC(string $strBIC) : int
 
 ```
-<b> ISO 9362 </b></br>
+Follows <b> ISO 9362 </b><br/>
 as far as I have determined, the format of the BIC is uniform within
 the participating countries for SEPA.
 
@@ -134,7 +138,7 @@ the participating countries for SEPA.
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strBIC` | **string** |  |
+| `strBIC` | **string**  | BIC to validate |
 
 **Return Type:** *int*
 
@@ -163,7 +167,7 @@ NOTE: the CBC is not taken into account when calculating the checksum!
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strCI` | **string** |  |
+| `strCI` | **string**  | CI to validate |
 
 **Return Type:** *int*
 
@@ -195,7 +199,7 @@ public SepaCntryValidationBase::validateIBAN(string $strIBAN) : int
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strIBAN` | **string** |  |
+| `strIBAN` | **string**  | IBAN to validate |
 
 **Return Type:** *int*
 

@@ -52,7 +52,7 @@ store parent doc and generate unique id
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `sepaDoc` | **\SKien\Sepa\SepaDoc** |  |
+| `sepaDoc` | **\SKien\Sepa\SepaDoc**  |  |
 
 
 [[go to top]](#sepapmtinf)
@@ -71,7 +71,7 @@ public SepaPmtInf::addTransaction(\SKien\Sepa\SepaTxInf $oTxInf) : int
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `oTxInf` | **\SKien\Sepa\SepaTxInf** |  |
+| `oTxInf` | **\SKien\Sepa\SepaTxInf**  |  |
 
 **Return Type:** *int*
 
@@ -93,7 +93,7 @@ public SepaPmtInf::calc(float $dblValue) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `dblValue` | **float** |  |
+| `dblValue` | **float**  |  |
 
 
 [[go to top]](#sepapmtinf)
@@ -112,8 +112,8 @@ public SepaPmtInf::errorMsg(int $iError, string $strLF = PHP_EOL) : string
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `iError` | **int** |  |
-| `strLF` | **string** | Separator for multi errors (default: PHP_EOL; posible values: '<br />', '; ', ...) |
+| `iError` | **int**  |  |
+| `strLF` | **string**  | Separator for multi errors (default: PHP_EOL; posible values: '<br />', '; ', ...) |
 
 **Return Type:** *string*
 
@@ -254,7 +254,7 @@ public SepaPmtInf::setBIC(string $strBIC) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strBIC` | **string** |  |
+| `strBIC` | **string**  |  |
 
 
 [[go to top]](#sepapmtinf)
@@ -273,7 +273,7 @@ public SepaPmtInf::setCI(string $strCI) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strCI` | **string** |  |
+| `strCI` | **string**  |  |
 
 
 [[go to top]](#sepapmtinf)
@@ -292,7 +292,7 @@ public SepaPmtInf::setCtrlSumNode(\DOMElement $xmlNode) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `xmlNode` | **\DOMElement** |  |
+| `xmlNode` | **\DOMElement**  |  |
 
 
 [[go to top]](#sepapmtinf)
@@ -311,7 +311,7 @@ public SepaPmtInf::setIBAN(string $strIBAN) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strIBAN` | **string** |  |
+| `strIBAN` | **string**  |  |
 
 
 [[go to top]](#sepapmtinf)
@@ -330,7 +330,7 @@ public SepaPmtInf::setName(string $strName) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strName` | **string** |  |
+| `strName` | **string**  |  |
 
 
 [[go to top]](#sepapmtinf)
@@ -349,7 +349,7 @@ public SepaPmtInf::setSeqType(string $strSeqType) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strSeqType` | **string** |  |
+| `strSeqType` | **string**  |  |
 
 
 [[go to top]](#sepapmtinf)
@@ -368,7 +368,7 @@ public SepaPmtInf::setTxCountNode(\DOMElement $xmlNode) : void
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `xmlNode` | **\DOMElement** |  |
+| `xmlNode` | **\DOMElement**  |  |
 
 
 [[go to top]](#sepapmtinf)
