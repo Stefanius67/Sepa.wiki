@@ -4,7 +4,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 ---
 
-**Validation class for swiss IBAN and CI**
+### Validation class for swiss IBAN and CI
 
 #### Valid testvalues
 <table><tbody>

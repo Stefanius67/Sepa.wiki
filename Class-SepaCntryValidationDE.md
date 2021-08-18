@@ -4,7 +4,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 ---
 
-**Validation class for german IBAN and CI**
+### Validation class for german IBAN and CI
 
 #### Valid testvalues
 <table><tbody>

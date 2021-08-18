@@ -3,7 +3,7 @@ Full name:     **\SKien\Sepa\SepaDoc**
 
 ---
 
-**Main class to create a Sepa-Document.**
+### Main class to create a Sepa-Document.
 
 
 

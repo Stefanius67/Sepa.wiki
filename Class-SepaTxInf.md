@@ -3,7 +3,7 @@ Full name:     **\SKien\Sepa\SepaTxInf**
 
 ---
 
-**Class representing transaction (used for CreditTransferTx and DirectDebitTx)**
+### Class representing transaction (used for CreditTransferTx and DirectDebitTx)
 
 uses helpers and const from trait SepaHelper
 

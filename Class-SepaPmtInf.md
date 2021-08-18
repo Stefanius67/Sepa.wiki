@@ -3,7 +3,7 @@ Full name:     **\SKien\Sepa\SepaPmtInf**
 
 ---
 
-**Class representing Payment Instruction Info (PII)**
+### Class representing Payment Instruction Info (PII)
 
 uses helpers and const from trait SepaHelper
 

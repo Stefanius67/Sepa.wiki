@@ -3,7 +3,7 @@ Full name:     **\SKien\Sepa\Sepa**
 
 ---
 
-**Package to create sepa-xml File.**
+### Package to create sepa-xml File.
 
 #### Providing
 <ul>

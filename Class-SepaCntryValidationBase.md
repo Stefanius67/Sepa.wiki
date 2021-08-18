@@ -4,7 +4,7 @@ Implements:    **\SKien\Sepa\CntryValidation\SepaCntryValidation**
 
 ---
 
-**Base class for country specific validation for IBAN, BIC and CI.**
+### Base class for country specific validation for IBAN, BIC and CI.
 
 Needed methods to calculate checksum and check the format of
 the values.

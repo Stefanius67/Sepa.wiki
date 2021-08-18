@@ -3,7 +3,7 @@ Full name:     **\SKien\Sepa\CntryValidation\SepaCntryValidation**
 
 ---
 
-**Interface for the country specific validation classes.**
+### Interface for the country specific validation classes.
 
 All classes to define the country specific validation of IBAN, BIC and
 CI must implement this interface.
