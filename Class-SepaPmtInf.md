@@ -9,12 +9,7 @@ uses helpers and const from trait SepaHelper
 
 
 **See Also:**
-- [#### History
-- *2020-02-18*   initial version.
-- *2020-05-21*   added multi country validation.
-- *2020-05-21*   renamed namespace to fit PSR-4 recommendations for autoloading.
-- *2020-07-22*   added missing PHP 7.4 type hints / docBlock changes
-- *2020-09-23*   splited validate() into validateXXX()-Methods](Class-SepaHelper)
+- [\SKien\Sepa\SepaHelper](Class-SepaHelper)
 
 
 

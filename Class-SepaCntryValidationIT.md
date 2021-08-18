@@ -4,37 +4,40 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 ---
 
-**Validation class for italian IBAN and CI**
+**Validation class for italian IBAN and CI.**
 
-### Valid testvalues
- - IBAN:   IT60 X054 2811 1010 0000 0123 456
- - BIC:    ???
- - CI:     ???
+<h4> Valid testvalues </h4>
+<table><tbody>
+<tr><td>   IBAN   </td><td> IT60 X054 2811 1010 0000 0123 456 </td></tr>
+<tr><td>   BIC    </td><td> ??? </td></tr>
+<tr><td>   CI     </td><td> ??? </td></tr>
+</tbody></table>
 
-### IBAN format
-** CCpp Kbbb bbss sssk kkkk kkkk kkk  **
- - CC:    ISO Country Code
- - pp:    2 digits IBAN checksum
- - K:     1 digit code for the country code
- - b:     5 characters from the bank's SWIFT / BIC
- - s:     5-digit code for the branch of the bank
- - k:     12-digit code for the account number
+<h4> IBAN format </h4>
+<b> CCpp Kbbb bbss sssk kkkk kkkk kkk </b>
+<table><tbody>
+<tr><td>   CC     </td><td> ISO Country Code </td></tr>
+<tr><td>   pp     </td><td> 2 digits IBAN checksum </td></tr>
+<tr><td>   K      </td><td> 1 digit code for the country code </td></tr>
+<tr><td>   b      </td><td> 5 characters from the bank's SWIFT / BIC </td></tr>
+<tr><td>   s      </td><td> 5-digit code for the branch of the bank </td></tr>
+<tr><td>   k      </td><td> 12-digit code for the account number </td></tr>
+</tbody></table>
 
 Length: 27
 
-### CI format
-** CCpp ZZZ nnnnnnnnnnnnnnnn **
- - C:    ISO Country Code
- - p:    2 digits IBAN checksum
- - Z:    3 digits alphanum creditor business code
- - n:    16 digits alphanum national identification code
+<h4> CI format </h4>
+<b> CCpp ZZZ nnnnnnnnnnnnnnnn </b>
+<table><tbody>
+<tr><td>   C      </td><td> ISO Country Code </td></tr>
+<tr><td>   p      </td><td> 2 digits IBAN checksum </td></tr>
+<tr><td>   Z      </td><td> 3 digits alphanum creditor business code </td></tr>
+<tr><td>   n      </td><td> 16 digits alphanumeric national identification code </td></tr>
+</tbody></table>
 
 Length: 23
 
-*** All validation can be done with specification of length and regex to match format! ***
-
-#### History:
-- *2020-07-22*   initial version.
+<b> All validation can be done with specification of length and regex to match format! </b>
 
 
 
@@ -44,16 +47,16 @@ Length: 23
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |create instance of validation.|
+| [__construct](#__construct) |Create instance of italian validation.|
 | [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
-| [validateIBAN](#validateiban) |validates given IBAN.|
+| [validateIBAN](#validateiban) |Validates given IBAN.|
 
 ## Methods
 
 ### __construct
-create instance of validation.
+Create instance of italian validation.
 
 ```php
 public SepaCntryValidationIT::__construct(string $strCntry)
@@ -81,7 +84,7 @@ Return last calculated checksum.
 public SepaCntryValidationBase::getLastCheckSum() : string
 
 ```
-
+This method is only for test purposes.
 
 
 **Return Type:** *string*
@@ -98,9 +101,9 @@ Validates given BIC.
 public SepaCntryValidationBase::validateBIC(string $strBIC) : int
 
 ```
-ISO 9362
+<b> ISO 9362 </b></br>
 as far as I have determined, the format of the BIC is uniform within
-the participating countries.
+the participating countries for SEPA.
 
 **Parameters:**
 
@@ -142,7 +145,7 @@ NOTE: the CBC is not taken into account when calculating the checksum!
 OK ( 0 ) or errorcode<ul>
 <li><b> Sepa::ERR_CI_INVALID_CNTRY   </b>  invalid country code </li>
 <li><b> Sepa::ERR_CI_INVALID_LENGTH  </b>  invalid length </li>
-<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  C contains invalid sign(s) </li>
+<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  CI contains invalid sign(s) </li>
 <li><b> Sepa::ERR_CI_CHECKSUM        </b>  wrong checksum </li></ul>
 
 **See Also:**
@@ -155,7 +158,7 @@ OK ( 0 ) or errorcode<ul>
 
 ---
 ### validateIBAN
-validates given IBAN.
+Validates given IBAN.
 
 ```php
 public SepaCntryValidationBase::validateIBAN(string $strIBAN) : int

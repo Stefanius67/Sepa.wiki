@@ -6,42 +6,44 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 **Validation class for great britain IBAN and CI**
 
-### Valid testvalues
- - IBAN:   GB29 NWBK 6016 1331 9268 19
- - BIC:    BKENGB54XXX
- - CI:     GB26 ZZZ SDD BKEN 000000012345678901234
+<h4> Valid testvalues </h4>
+<table><tbody>
+<tr><td>   IBAN   </td><td> GB29 NWBK 6016 1331 9268 19 </td></tr>
+<tr><td>   BIC    </td><td> BKENGB54XXX </td></tr>
+<tr><td>   CI     </td><td> GB26 ZZZ SDD BKEN 000000012345678901234 </td></tr>
+</tbody></table>
 
-### IBAN format
-** CCpp bbbb bsss sskk kkkk kkkk kPP **
- - CC:    ISO Country Code
- - pp:    2 digits IBAN checksum
- - b:     4 digits alpha banking code
- - s:     6 digits numeric branch code
- - k:     8 digits numeric account number
+<h4> IBAN format </h4>
+<b> CCpp bbbb bsss sskk kkkk kkkk kPP </b>
+<table><tbody>
+<tr><td>   CC     </td><td> ISO Country Code </td></tr>
+<tr><td>   pp     </td><td> 2 digits IBAN checksum </td></tr>
+<tr><td>   b      </td><td> 4 digits alpha banking code </td></tr>
+<tr><td>   s      </td><td> 6 digits numeric branch code </td></tr>
+<tr><td>   k      </td><td> 8 digits numeric account number </td></tr>
+</tbody></table>
 
 Length: 22
 
-### CI format
+<h4> CI format </h4>
  The UK has chosen to develop a Creditor Identifier specifically for
  the SDD Schemes, based on the format set out in the SDD Scheme Rulebooks
  and Implementation Guides. Called the UK SEPA CI it is structured as follows:
 
-** CCpp ZZZ sssbbbbuuuuuuccccccccccccccc **
- - C:    ISO Country Code
- - p:    2 digits IBAN checksum
- - Z:    3 digits alphanum creditor business code (CBC)
- - s:    3 digits alpha scheme code i.e. SDD
- - b:    4 digits alpha participant code i.e. the first four characters of the issuing Creditor Bank’s BIC
- - u:    6 digits numeric bacs service user number (SUN) if one exists or six zeros in the absence of a bacs SUN
- - c:    15 digits alphanum determined by the issuing Creditor Bank
+<b> CCpp ZZZ sssbbbbuuuuuuccccccccccccccc </b>
+<table><tbody>
+<tr><td>   C      </td><td> ISO Country Code </td></tr>
+<tr><td>   p      </td><td> 2 digits IBAN checksum </td></tr>
+<tr><td>   Z      </td><td> digits alphanum creditor business code (CBC) </td></tr>
+<tr><td>   s      </td><td> 3 digits alpha scheme code i.e. SDD </td></tr>
+<tr><td>   b      </td><td> 4 digits alpha participant code i.e. the first four characters of the issuing Creditor Bank’s BIC </td></tr>
+<tr><td>   u      </td><td> 6 digits numeric bacs service user number (SUN) if one exists or six zeros in the absence of a bacs SUN </td></tr>
+<tr><td>   c      </td><td> 15 digits alphanum determined by the issuing Creditor Bank </td></tr>
+</tbody></table>
 
 Length: 35
 
-*** All validation can be done with specification of length and regex to match format! ***
-
-#### History:
-- *2020-05-21*   initial version.
-- *2020-07-22*   added missing PHP 7.4 type hints / docBlock changes
+<b>All validation can be done with specification of length and regex to match format! </b>
 
 
 
@@ -51,16 +53,16 @@ Length: 35
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |create instance of validation.|
+| [__construct](#__construct) |Create instance of validation for great britain.|
 | [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
-| [validateIBAN](#validateiban) |validates given IBAN.|
+| [validateIBAN](#validateiban) |Validates given IBAN.|
 
 ## Methods
 
 ### __construct
-create instance of validation.
+Create instance of validation for great britain.
 
 ```php
 public SepaCntryValidationGB::__construct(string $strCntry)
@@ -88,7 +90,7 @@ Return last calculated checksum.
 public SepaCntryValidationBase::getLastCheckSum() : string
 
 ```
-
+This method is only for test purposes.
 
 
 **Return Type:** *string*
@@ -105,9 +107,9 @@ Validates given BIC.
 public SepaCntryValidationBase::validateBIC(string $strBIC) : int
 
 ```
-ISO 9362
+<b> ISO 9362 </b></br>
 as far as I have determined, the format of the BIC is uniform within
-the participating countries.
+the participating countries for SEPA.
 
 **Parameters:**
 
@@ -149,7 +151,7 @@ NOTE: the CBC is not taken into account when calculating the checksum!
 OK ( 0 ) or errorcode<ul>
 <li><b> Sepa::ERR_CI_INVALID_CNTRY   </b>  invalid country code </li>
 <li><b> Sepa::ERR_CI_INVALID_LENGTH  </b>  invalid length </li>
-<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  C contains invalid sign(s) </li>
+<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  CI contains invalid sign(s) </li>
 <li><b> Sepa::ERR_CI_CHECKSUM        </b>  wrong checksum </li></ul>
 
 **See Also:**
@@ -162,7 +164,7 @@ OK ( 0 ) or errorcode<ul>
 
 ---
 ### validateIBAN
-validates given IBAN.
+Validates given IBAN.
 
 ```php
 public SepaCntryValidationBase::validateIBAN(string $strIBAN) : int

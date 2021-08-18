@@ -6,37 +6,39 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 **Validation class for estonian IBAN and CI**
 
-### Valid testvalues
- - IBAN:   EE38 2200 2210 2014 5685
- - BIC:    RIKOEE22CBC
- - CI:     EE43 ZZZ EE 00012345678
+<h4> Valid testvalues </h4>
+<table><tbody>
+<tr><td>   IBAN   </td><td> EE38 2200 2210 2014 5685 </td></tr>
+<tr><td>   BIC    </td><td> RIKOEE22CBC </td></tr>
+<tr><td>   CI     </td><td> EE43 ZZZ EE 00012345678 </td></tr>
+</tbody></table>
 
-### IBAN format
-** CCpp bbss kkkk kkkk kkkP **
- - CC:    ISO Country Code
- - pp:    2 digits IBAN checksum
- - b:     2 digits numeric banking code
- - a:     2 digits numeric length
- - k:     11 digits numeric account number
- - P:     1 digit numeric internal check sum
-
-Length: 20
-
-### CI format
-** CCpp ZZZ cc nnnnnnnnnnn **
- - C:    ISO Country Code
- - p:    2 digits IBAN checksum
- - Z:    3 digits alphanum creditor business code
- - c:    2 digits ISO country code of the following registry or ID code’s issuer
- - n:    11 digits numeric national identification code
+<h4> IBAN format </h4>
+<b> CCpp bbss kkkk kkkk kkkP </b>
+<table><tbody>
+<tr><td>   CC     </td><td> ISO Country Code </td></tr>
+<tr><td>   pp     </td><td> 2 digits IBAN checksum </td></tr>
+<tr><td>   b      </td><td> 2 digits numeric banking code </td></tr>
+<tr><td>   a      </td><td> 2 digits numeric length </td></tr>
+<tr><td>   k      </td><td> 11 digits numeric account number </td></tr>
+<tr><td>   P      </td><td> 1 digit numeric internal check sum </td></tr>
+</tbody></table>
 
 Length: 20
 
-*** All validation can be done with specification of length and regex to match format! ***
+<h4> CI format </h4>
+<b> CCpp ZZZ cc nnnnnnnnnnn </b>
+<table><tbody>
+<tr><td>   C      </td><td> ISO Country Code </td></tr>
+<tr><td>   p      </td><td> 2 digits IBAN checksum </td></tr>
+<tr><td>   Z      </td><td> 3 digits alphanum creditor business code </td></tr>
+<tr><td>   c      </td><td> 2 digits ISO country code of the following registry or ID code’s issuer </td></tr>
+<tr><td>   n      </td><td> 11 digits numeric national identification code </td></tr>
+</tbody></table>
 
-#### History:
-- *2020-05-21*   initial version.
-- *2020-07-22*   added missing PHP 7.4 type hints / docBlock changes
+Length: 20
+
+<b>All validation can be done with specification of length and regex to match format! </b>
 
 
 
@@ -46,16 +48,16 @@ Length: 20
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |create instance of validation.|
+| [__construct](#__construct) |Create instance of estonian validation.|
 | [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
-| [validateIBAN](#validateiban) |validates given IBAN.|
+| [validateIBAN](#validateiban) |Validates given IBAN.|
 
 ## Methods
 
 ### __construct
-create instance of validation.
+Create instance of estonian validation.
 
 ```php
 public SepaCntryValidationEE::__construct(string $strCntry)
@@ -83,7 +85,7 @@ Return last calculated checksum.
 public SepaCntryValidationBase::getLastCheckSum() : string
 
 ```
-
+This method is only for test purposes.
 
 
 **Return Type:** *string*
@@ -100,9 +102,9 @@ Validates given BIC.
 public SepaCntryValidationBase::validateBIC(string $strBIC) : int
 
 ```
-ISO 9362
+<b> ISO 9362 </b></br>
 as far as I have determined, the format of the BIC is uniform within
-the participating countries.
+the participating countries for SEPA.
 
 **Parameters:**
 
@@ -144,7 +146,7 @@ NOTE: the CBC is not taken into account when calculating the checksum!
 OK ( 0 ) or errorcode<ul>
 <li><b> Sepa::ERR_CI_INVALID_CNTRY   </b>  invalid country code </li>
 <li><b> Sepa::ERR_CI_INVALID_LENGTH  </b>  invalid length </li>
-<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  C contains invalid sign(s) </li>
+<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  CI contains invalid sign(s) </li>
 <li><b> Sepa::ERR_CI_CHECKSUM        </b>  wrong checksum </li></ul>
 
 **See Also:**
@@ -157,7 +159,7 @@ OK ( 0 ) or errorcode<ul>
 
 ---
 ### validateIBAN
-validates given IBAN.
+Validates given IBAN.
 
 ```php
 public SepaCntryValidationBase::validateIBAN(string $strIBAN) : int

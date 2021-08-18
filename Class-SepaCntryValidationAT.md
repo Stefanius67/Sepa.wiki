@@ -6,35 +6,37 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 **Validation class for austrian IBAN and CI**
 
-### Valid testvalues
- - IBAN:   AT61 1904 3002 3457 3201
- - BIC:    RVVGAT2B468
- - CI:     AT61 ZZZ 01234567890
+#### Valid testvalues
+<table><tbody>
+<tr><td>   IBAN   </td><td> AT61 1904 3002 3457 3201 </td></tr>
+<tr><td>   BIC    </td><td> RVVGAT2B468 </td></tr>
+<tr><td>   CI     </td><td> AT61 ZZZ 01234567890 </td></tr>
+</tbody></table>
 
-### IBAN format
-** CCpp bbbb bkkk kkkk kkkk k **
- - CC:    ISO Country Code
- - pp:    2 digits IBAN checksum
- - b:     banking code 5 digits
- - k:     account number 11 digits
+<h4> IBAN format </h4>
+<b> CCpp bbbb bkkk kkkk kkkk k </b>
+<table><tbody>
+<tr><td>   CC     </td><td> ISO Country Code </td></tr>
+<tr><td>   pp     </td><td> 2 digits IBAN checksum </td></tr>
+<tr><td>   b      </td><td> banking code 5 digits </td></tr>
+<tr><td>   k      </td><td> account number 11 digits </td></tr>
+</tbody></table>
 
 Length: 20
 
-### CI format
-** CCpp ZZZ 0nnnnnnnnnn **
- - C:    ISO Country Code
- - p:    2 digits IBAN checksum
- - Z:    3 digits alphanum creditor business code
- - 0:    1 digit always 0
- - n:    10 digits numeric national identification code
+<h4> CI format </h4>
+<b> CCpp ZZZ 0nnnnnnnnnn </b>
+<table><tbody>
+<tr><td>   C      </td><td> ISO Country Code </td></tr>
+<tr><td>   p      </td><td> 2 digits IBAN checksum </td></tr>
+<tr><td>   Z      </td><td> 3 digits alphanum creditor business code </td></tr>
+<tr><td>   0      </td><td> 1 digit fixed value 0 </td></tr>
+<tr><td>   n      </td><td> 10 digits numeric national identification code </td></tr>
+</tbody></table>
 
 Length: 18
 
-*** All validation can be done with specification of length and regex to match format! ***
-
-#### History:
-- *2020-05-21*   initial version.
-- *2020-07-22*   added missing PHP 7.4 type hints / docBlock changes
+<b>All validation can be done with specification of length and regex to match format! </b>
 
 
 
@@ -44,16 +46,16 @@ Length: 18
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |create instance of validation.|
+| [__construct](#__construct) |Create instance of austrian validation.|
 | [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
-| [validateIBAN](#validateiban) |validates given IBAN.|
+| [validateIBAN](#validateiban) |Validates given IBAN.|
 
 ## Methods
 
 ### __construct
-create instance of validation.
+Create instance of austrian validation.
 
 ```php
 public SepaCntryValidationAT::__construct(string $strCntry)
@@ -81,7 +83,7 @@ Return last calculated checksum.
 public SepaCntryValidationBase::getLastCheckSum() : string
 
 ```
-
+This method is only for test purposes.
 
 
 **Return Type:** *string*
@@ -98,9 +100,9 @@ Validates given BIC.
 public SepaCntryValidationBase::validateBIC(string $strBIC) : int
 
 ```
-ISO 9362
+<b> ISO 9362 </b></br>
 as far as I have determined, the format of the BIC is uniform within
-the participating countries.
+the participating countries for SEPA.
 
 **Parameters:**
 
@@ -142,7 +144,7 @@ NOTE: the CBC is not taken into account when calculating the checksum!
 OK ( 0 ) or errorcode<ul>
 <li><b> Sepa::ERR_CI_INVALID_CNTRY   </b>  invalid country code </li>
 <li><b> Sepa::ERR_CI_INVALID_LENGTH  </b>  invalid length </li>
-<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  C contains invalid sign(s) </li>
+<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  CI contains invalid sign(s) </li>
 <li><b> Sepa::ERR_CI_CHECKSUM        </b>  wrong checksum </li></ul>
 
 **See Also:**
@@ -155,7 +157,7 @@ OK ( 0 ) or errorcode<ul>
 
 ---
 ### validateIBAN
-validates given IBAN.
+Validates given IBAN.
 
 ```php
 public SepaCntryValidationBase::validateIBAN(string $strIBAN) : int

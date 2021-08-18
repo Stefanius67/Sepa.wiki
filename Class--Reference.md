@@ -7,7 +7,7 @@
 
 | Class | Description |
 |---    |---          |
-| [Sepa](./Class-Sepa) | package to create sepa-xml File|
+| [Sepa](./Class-Sepa) | Package to create sepa-xml File|
 | [SepaDoc](./Class-SepaDoc) | Main class representing Sepa-Document|
 | [SepaPmtInf](./Class-SepaPmtInf) | Class representing Payment Instruction Info (PII)|
 | [SepaTxInf](./Class-SepaTxInf) | Class representing transaction (used for CreditTransferTx and DirectDebitTx)|
@@ -29,7 +29,7 @@
 | [SepaCntryValidationEE](./Class-SepaCntryValidationEE) | Validation class for estonian IBAN and CI|
 | [SepaCntryValidationFR](./Class-SepaCntryValidationFR) | Validation class for french IBAN and CI|
 | [SepaCntryValidationGB](./Class-SepaCntryValidationGB) | Validation class for great britain IBAN and CI|
-| [SepaCntryValidationIT](./Class-SepaCntryValidationIT) | Validation class for italian IBAN and CI|
+| [SepaCntryValidationIT](./Class-SepaCntryValidationIT) | Validation class for italian IBAN and CI.|
 | [SepaCntryValidationLU](./Class-SepaCntryValidationLU) | Validation class for luxembourgian IBAN and CI.|
 
 

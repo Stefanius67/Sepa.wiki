@@ -3,25 +3,18 @@ Full name:     **\SKien\Sepa\Sepa**
 
 ---
 
-**package to create sepa-xml File**
+**Package to create sepa-xml File**
 
-## Providing
-- Credit Transfer Initiation (CCT; pain.001.002.03.xsd)
-- Direct Debit Initiation (CDD; pain.008.002.02.xsd)
+#### Providing
+<ul>
+<li> Credit Transfer Initiation (CCT; pain.001.002.03.xsd) </li>
+<li> Direct Debit Initiation (CDD; pain.008.002.02.xsd) </li>
+</ul>
 
-### Main class of the package
-class containing some global constants, support for country specific
-validation of IBAN, BIC and CI, language support for the generated
-error messages and to make methods of trait SepaHelper available.
-
-#### History
-- *2020-02-18*   initial version.
-- *2020-05-21*   new static method init() have to be called first before any use of the package!
-- *2020-05-21*   added multi country validation.
-- *2020-05-21*   added language support for error messages.
-- *2020-05-21*   renamed namespace to fit PSR-4 recommendations for autoloading.
-- *2020-07-22*   added missing PHP 7.4 type hints / docBlock changes
-- *2020-07-22*   added validation class for italy
+<h4> Main class of the package </h4>
+This class containins some global constants, support for country specific
+validation of IBAN / BIC / CI and language support for the generated
+error messages.
 
 
 

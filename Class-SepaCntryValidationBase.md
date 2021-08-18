@@ -32,21 +32,23 @@ order to map this rule.
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |create instance of validation.|
+| [__construct](#__construct) |Create instance of validation.|
 | [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
-| [validateIBAN](#validateiban) |validates given IBAN.|
+| [validateIBAN](#validateiban) |Validates given IBAN.|
 
 ## Methods
 
 ### __construct
-create instance of validation.
+Create instance of validation.
 
 ```php
 public SepaCntryValidationBase::__construct(string $strCntry)
 ```
-
+This constructor checks, if the country code from the parameter equals to the
+code defined in the extension class. This prevents the wrong class from being used
+for validation for a given country.
 
 **Parameters:**
 
@@ -65,7 +67,7 @@ Return last calculated checksum.
 public SepaCntryValidationBase::getLastCheckSum() : string
 
 ```
-
+This method is only for test purposes.
 
 
 **Return Type:** *string*
@@ -82,9 +84,9 @@ Validates given BIC.
 public SepaCntryValidationBase::validateBIC(string $strBIC) : int
 
 ```
-ISO 9362
+<b> ISO 9362 </b></br>
 as far as I have determined, the format of the BIC is uniform within
-the participating countries.
+the participating countries for SEPA.
 
 **Parameters:**
 
@@ -126,7 +128,7 @@ NOTE: the CBC is not taken into account when calculating the checksum!
 OK ( 0 ) or errorcode<ul>
 <li><b> Sepa::ERR_CI_INVALID_CNTRY   </b>  invalid country code </li>
 <li><b> Sepa::ERR_CI_INVALID_LENGTH  </b>  invalid length </li>
-<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  C contains invalid sign(s) </li>
+<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  CI contains invalid sign(s) </li>
 <li><b> Sepa::ERR_CI_CHECKSUM        </b>  wrong checksum </li></ul>
 
 **See Also:**
@@ -139,7 +141,7 @@ OK ( 0 ) or errorcode<ul>
 
 ---
 ### validateIBAN
-validates given IBAN.
+Validates given IBAN.
 
 ```php
 public SepaCntryValidationBase::validateIBAN(string $strIBAN) : int

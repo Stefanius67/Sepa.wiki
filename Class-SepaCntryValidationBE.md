@@ -6,27 +6,27 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 
 **Validation class for belgian IBAN and CI**
 
-### Valid testvalues
- - IBAN:   BE68 5390 0754 7034
- - BIC:    JCAEBE9AXXX
- - CI:     BE69 ZZZ 050 D 000000008 / BE68 ZZZ 0123456789
+<h4> Valid testvalues </h4>
+<table><tbody>
+<tr><td>   IBAN   </td><td> BE68 5390 0754 7034 </td></tr>
+<tr><td>   BIC    </td><td> JCAEBE9AXXX </td></tr>
+<tr><td>   CI     </td><td> BE69 ZZZ 050 D 000000008 / BE68 ZZZ 0123456789 </td></tr>
+</tbody></table>
 
-### IBAN format
-** CCpp bbbk kkkk kkPP **
- - CC:    ISO Country Code
- - pp:    2 digits IBAN checksum
- - b:     3 digits numeric banking code
- - k:     7 digits numeric account number
- - PP:    2 digits numeric national check code
+<h4> IBAN format </h4>
+<b> CCpp bbbk kkkk kkPP </b>
+<table><tbody>
+<tr><td>   CC     </td><td> ISO Country Code </td></tr>
+<tr><td>   pp     </td><td> 2 digits IBAN checksum </td></tr>
+<tr><td>   b      </td><td> 3 digits numeric banking code </td></tr>
+<tr><td>   k      </td><td> 7 digits numeric account number </td></tr>
+<tr><td>   PP     </td><td> 2 digits numeric national check code </td></tr>
+</tbody></table>
 
 Length: 16
 
-### CI format
+<h4> CI format </h4>
 See method SepaCntryValidationBE::validateCI()
-
-#### History:
-- *2020-05-21*   initial version.
-- *2020-07-22*   added missing PHP 7.4 type hints / docBlock changes
 
 
 
@@ -36,16 +36,16 @@ See method SepaCntryValidationBE::validateCI()
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |create instance of validation.|
+| [__construct](#__construct) |Create instance of belgian validation.|
 | [getLastCheckSum](#getlastchecksum) |Return last calculated checksum.|
 | [validateBIC](#validatebic) |Validates given BIC.|
 | [validateCI](#validateci) |Validates given CI for belgium.|
-| [validateIBAN](#validateiban) |validates given IBAN.|
+| [validateIBAN](#validateiban) |Validates given IBAN.|
 
 ## Methods
 
 ### __construct
-create instance of validation.
+Create instance of belgian validation.
 
 ```php
 public SepaCntryValidationBE::__construct(string $strCntry)
@@ -69,29 +69,39 @@ Validates given CI for belgium.
 public SepaCntryValidationBE::validateCI(string $strCI) : int
 
 ```
-When the Creditor has an 'Enterprise Number'
---------------------------------------------
- CCpp ZZZ nnnnnnnnnn
-     C:    ISO Country Code
-     p:    2 digits IBAN checksum
-     Z:    3 digits alphanum creditor business code (CBC)
-     n:    10 digits numeric 'Enterprise Number'
- Length: 17
+<h4> When the Creditor has an 'Enterprise Number' </h4>
+<b> CCpp ZZZ nnnnnnnnnn </b>
+<table><tbody>
+<tr><td>   C     </td><td> ISO Country Code </td></tr>
+<tr><td>   p     </td><td> 2 digits IBAN checksum </td></tr>
+<tr><td>   Z     </td><td> 3 digits alphanum creditor business code (CBC) </td></tr>
+<tr><td>   n     </td><td> 10 digits numeric 'Enterprise Number' </td></tr>
+</tbody></table>
 
+Length: 17
+
+<i>
 For the national identifier 10 numeric positions fixed length are used.
 It is called the 'Enterprise Number' (this number is also used as the VAT
 Number by the company).
+</i>
 
-When the Creditor does not have an 'Enterprise Number'
-------------------------------------------------------
- CCpp ZZZ bbbDnnnnnnnnn
-     C:    ISO Country Code
-     p:    2 digits IBAN checksum
-     Z:    3 digits alphanum creditor business code (CBC)
-     b:    3 digits numeric internal bank code (specific for Belgium)
-     D:    1 digit fixed 'D' character
-     n:    9 digits numeric increasing number issued by the Creditor Bank
- Length: 20
+<h4> When the Creditor does not have an 'Enterprise Number' </h4>
+<b> CCpp ZZZ bbbDnnnnnnnnn </b>
+<table><tbody>
+<tr><td>   C     </td><td> ISO Country Code </td></tr>
+<tr><td>   p     </td><td> 2 digits IBAN checksum </td></tr>
+<tr><td>   Z     </td><td> 3 digits alphanum creditor business code (CBC) </td></tr>
+<tr><td>   b     </td><td> 3 digits numeric internal bank code (specific for Belgium) </td></tr>
+<tr><td>   D     </td><td> 1 digit fixed 'D' character </td></tr>
+<tr><td>   n     </td><td> 9 digits numeric increasing number issued by the Creditor Bank </td></tr>
+</tbody></table>
+
+Length: 20
+
+<b>
+The differentiation between the two formats is done through the length!
+</b>
 
 **Parameters:**
 
@@ -117,7 +127,7 @@ Return last calculated checksum.
 public SepaCntryValidationBase::getLastCheckSum() : string
 
 ```
-
+This method is only for test purposes.
 
 
 **Return Type:** *string*
@@ -134,9 +144,9 @@ Validates given BIC.
 public SepaCntryValidationBase::validateBIC(string $strBIC) : int
 
 ```
-ISO 9362
+<b> ISO 9362 </b></br>
 as far as I have determined, the format of the BIC is uniform within
-the participating countries.
+the participating countries for SEPA.
 
 **Parameters:**
 
@@ -178,7 +188,7 @@ NOTE: the CBC is not taken into account when calculating the checksum!
 OK ( 0 ) or errorcode<ul>
 <li><b> Sepa::ERR_CI_INVALID_CNTRY   </b>  invalid country code </li>
 <li><b> Sepa::ERR_CI_INVALID_LENGTH  </b>  invalid length </li>
-<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  C contains invalid sign(s) </li>
+<li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  CI contains invalid sign(s) </li>
 <li><b> Sepa::ERR_CI_CHECKSUM        </b>  wrong checksum </li></ul>
 
 **See Also:**
@@ -191,7 +201,7 @@ OK ( 0 ) or errorcode<ul>
 
 ---
 ### validateIBAN
-validates given IBAN.
+Validates given IBAN.
 
 ```php
 public SepaCntryValidationBase::validateIBAN(string $strIBAN) : int

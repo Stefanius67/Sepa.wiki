@@ -5,12 +5,8 @@ Full name:     **\SKien\Sepa\CntryValidation\SepaCntryValidation**
 
 **Interface for the country specific validation classes.**
 
-Classes to define the country specific validation of IBAN, BIC and
-CI must implement this interfaace.
-
-#### History:
-- *2020-05-21*   initial version.
-- *2020-07-22*   added missing PHP 7.4 type hints / docBlock changes
+All classes to define the country specific validation of IBAN, BIC and
+CI must implement this interface.
 
 
 
@@ -20,15 +16,15 @@ CI must implement this interfaace.
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |create instance of validation.|
-| [validateBIC](#validatebic) |validates given BIC.|
-| [validateCI](#validateci) |validates given CI (Creditor Scheme Identification).|
-| [validateIBAN](#validateiban) |validates given IBAN.|
+| [__construct](#__construct) |Create instance of validation.|
+| [validateBIC](#validatebic) |Validates given BIC.|
+| [validateCI](#validateci) |Validates given CI (Creditor Scheme Identification).|
+| [validateIBAN](#validateiban) |Validates given IBAN.|
 
 ## Methods
 
 ### __construct
-create instance of validation.
+Create instance of validation.
 
 ```php
 public SepaCntryValidation::__construct(string $strCntry)
@@ -46,7 +42,7 @@ public SepaCntryValidation::__construct(string $strCntry)
 
 ---
 ### validateBIC
-validates given BIC.
+Validates given BIC.
 
 ```php
 public SepaCntryValidation::validateBIC(string $strBIC) : int
@@ -68,7 +64,7 @@ OK ( 0 ) or errorcode
 
 ---
 ### validateCI
-validates given CI (Creditor Scheme Identification).
+Validates given CI (Creditor Scheme Identification).
 
 ```php
 public SepaCntryValidation::validateCI(string $strCI) : int
@@ -90,7 +86,7 @@ OK ( 0 ) or errorcode
 
 ---
 ### validateIBAN
-validates given IBAN.
+Validates given IBAN.
 
 ```php
 public SepaCntryValidation::validateIBAN(string $strIBAN) : int
