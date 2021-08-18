@@ -82,13 +82,13 @@ error messages.
 | Method | Description |
 |:---  |:---         |
 | [addValidation](#addvalidation) |Add validation to the package.|
-| [errorMsg](#errormsg) |Message to given errorcode for IBAN / BIC / CI validation errors.|
-| [errorMsgBIC](#errormsgbic) |Message to given BIC errorcode.|
-| [errorMsgCI](#errormsgci) |Message to given CI errorcode.|
-| [errorMsgIBAN](#errormsgiban) |Message to given IBAN errorcode.|
-| [errorMsgPmtInf](#errormsgpmtinf) |Message to given payment info errorcode.|
-| [errorMsgTxInf](#errormsgtxinf) |Message to given transaction info errorcode.|
-| [init](#init) |Initializition of package.|
+| [errorMsg](#errormsg) |Message to the given errorcode for IBAN / BIC / CI validation errors.|
+| [errorMsgBIC](#errormsgbic) |Message to the given BIC errorcode.|
+| [errorMsgCI](#errormsgci) |Message to the given CI errorcode.|
+| [errorMsgIBAN](#errormsgiban) |Message to the given IBAN errorcode.|
+| [errorMsgPmtInf](#errormsgpmtinf) |Message to the given payment info errorcode.|
+| [errorMsgTxInf](#errormsgtxinf) |Message to the given transaction info errorcode.|
+| [init](#init) |Initializition of the package.|
 | [loadErrorMsg](#loaderrormsg) |Load error messages from JSON file.|
 | [setValidationLevel](#setvalidationlevel) |Set the validation level.|
 | [validateBIC](#validatebic) |validates given BIC.|
@@ -118,7 +118,7 @@ The PHP class `$strValidationClass` must implement the `SepaCntryValidation` int
 
 ---
 ### errorMsg
-Message to given errorcode for IBAN / BIC / CI validation errors.
+Message to the given errorcode for IBAN / BIC / CI validation errors.
 
 ```php
 public static Sepa::errorMsg(int $iError) : string
@@ -140,7 +140,7 @@ public static Sepa::errorMsg(int $iError) : string
 
 ---
 ### errorMsgBIC
-Message to given BIC errorcode.
+Message to the given BIC errorcode.
 
 ```php
 public static Sepa::errorMsgBIC(int $iError) : string
@@ -162,7 +162,7 @@ public static Sepa::errorMsgBIC(int $iError) : string
 
 ---
 ### errorMsgCI
-Message to given CI errorcode.
+Message to the given CI errorcode.
 
 ```php
 public static Sepa::errorMsgCI(int $iError) : string
@@ -184,7 +184,7 @@ public static Sepa::errorMsgCI(int $iError) : string
 
 ---
 ### errorMsgIBAN
-Message to given IBAN errorcode.
+Message to the given IBAN errorcode.
 
 ```php
 public static Sepa::errorMsgIBAN(int $iError) : string
@@ -206,7 +206,7 @@ public static Sepa::errorMsgIBAN(int $iError) : string
 
 ---
 ### errorMsgPmtInf
-Message to given payment info errorcode.
+Message to the given payment info errorcode.
 
 ```php
 public static Sepa::errorMsgPmtInf(int $iError, string $strLF = PHP_EOL) : string
@@ -231,7 +231,7 @@ The separator can be specified  to fullfill different output targets. Default va
 
 ---
 ### errorMsgTxInf
-Message to given transaction info errorcode.
+Message to the given transaction info errorcode.
 
 ```php
 public static Sepa::errorMsgTxInf(int $iError, string $strLF = PHP_EOL) : string
@@ -256,7 +256,7 @@ The separator can be specified  to fullfill different output targets. Default va
 
 ---
 ### init
-Initializition of package.
+Initializition of the package.
 
 ```php
 public static Sepa::init() : void
@@ -286,7 +286,7 @@ package as a starting point for your own translation .
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strFilename` | **string**  |  |
+| `strFilename` | **string**  | relative or absolute JSON file |
 
 
 [[go to top]](#sepa)
@@ -304,15 +304,8 @@ This method can be used to disable some or complete validation. <br/>
 guarantee the validity of all values based on previous checks. <br/>
 A partial deactivation with `Sepa::V_IGNORE_MISSING_CNTRY` may be useful if you sometimes
 have to process data from a country for which there is (still) no validation in the package.
-Supported is any (|) combination of:
-<table><tbody>
-<tr><td>  Sepa::V_NO_VALIDATION         </td><td>  no validation at all (not recommended!) </td></tr>
-<tr><td>  Sepa::V_NO_IBAN_VALIDATION    </td><td>  no validation of IBAN </td></tr>
-<tr><td>  Sepa::V_NO_BIC_VALIDATION     </td><td>  no validation of the BIC </td></tr>
-<tr><td>  Sepa::V_NO_CI_VALIDATION      </td><td>  no validation of the CI </td></tr>
-<tr><td>  Sepa::V_IGNORE_MISSING_CNTRY  </td><td>  no validation if no class set for country </td></tr>
-<tr><td>  Sepa::V_IGNORE_MISSING_VALUE  </td><td>  no error on missing mandatory value </td></tr>
-</tbody></tbody>
+
+Supported is any combination of:
 
 | Flag                           | Description                               |
 |--------------------------------|-------------------------------------------|
@@ -329,7 +322,7 @@ Default value is full validation:  `Sepa::V_FULL_VALIDATION`
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `wValidation` | **int**  |  |
+| `wValidation` | **int**  | see the description |
 
 
 [[go to top]](#sepa)

@@ -3,13 +3,10 @@ Full name:     **\SKien\Sepa\SepaDoc**
 
 ---
 
-**Main class representing Sepa-Document**
-
-uses helpers and const from trait SepaHelper
+**Main class to create a Sepa-Document.**
 
 
-**See Also:**
-- [\SKien\Sepa\SepaHelper](Class-SepaHelper)
+
 
 
 
@@ -18,47 +15,47 @@ uses helpers and const from trait SepaHelper
 ## Overview
 | Method | Description |
 |:---  |:---         |
-| [__construct](#__construct) |creating SEPA document|
-| [addPaymentInstructionInfo](#addpaymentinstructioninfo) |add payment instruction info (PII) to SEPAdocument.|
-| [calc](#calc) |calculate overall transactioncount and controlsum|
-| [createGroupHeader](#creategroupheader) |creating group header and required elements|
-| [getCtrlSum](#getctrlsum) |Total value of valid transactions|
-| [getId](#getid) |Return the ID (may be internal generated).|
-| [getInvalidCount](#getinvalidcount) |count of invalid transactions|
-| [getTxCount](#gettxcount) |Count of valid transactions|
+| [__construct](#__construct) |Creating a SEPA document.|
+| [addPaymentInstructionInfo](#addpaymentinstructioninfo) |Add payment instruction info (PII) to the document.|
+| [createGroupHeader](#creategroupheader) |Creating group header and required elements.|
+| [getCtrlSum](#getctrlsum) |Total value of valid transactions.|
+| [getId](#getid) |Return the internal generated ID.|
+| [getInvalidCount](#getinvalidcount) |Get the count of invalid transactions passed.|
+| [getTxCount](#gettxcount) |Count of valid transactions.|
 | [getType](#gettype) |Return the type.|
-| [incInvalidCount](#incinvalidcount) |increments count of invalid transactions|
-| [output](#output) |Outputs generated SEPA document (XML - File).|
+| [output](#output) |Outputs the generated SEPA document as XML-File.|
 
 ## Methods
 
 ### __construct
-creating SEPA document
+Creating a SEPA document.
 
 ```php
 public SepaDoc::__construct(string $type)
 ```
-
+A single SEPA document can only hold one type of transactions: <ul>
+<li> Credit Transfer Transaction (Sepa::CCT) </li>
+<li> Direct Debit Transaction (Sepa::CDD) </li></ul>
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `type` | **string**  | type of transaction: Credit Transfer Transaction (SepaHelper::CCT) or Direct Debit Transaction (SepaHelper::CDD) |
+| `type` | **string**  | type of transaction |
 
 
 [[go to top]](#sepadoc)
 
 ---
 ### addPaymentInstructionInfo
-add payment instruction info (PII) to SEPAdocument.
+Add payment instruction info (PII) to the document.
 
 ```php
 public SepaDoc::addPaymentInstructionInfo(\SKien\Sepa\SepaPmtInf $oPmtInf) : int
 
 ```
 PII is the base element to add transactions to SEPA document.
-one SEPA document may contains multiple PII
+> One SEPA document may contains multiple PII.
 
 **Parameters:**
 
@@ -70,42 +67,28 @@ one SEPA document may contains multiple PII
 
 
 
-[[go to top]](#sepadoc)
-
----
-### calc
-calculate overall transactioncount and controlsum
-
-```php
-public SepaDoc::calc(float $dblValue) : void
-
-```
-
-
-**Parameters:**
-
-| Parameter | Type | Description |
-|-----------|------|-------------|
-| `dblValue` | **float**  |  |
-
+**See Also:**
+- [\SKien\Sepa\SepaPmtInf](Class-SepaPmtInf)
 
 [[go to top]](#sepadoc)
 
 ---
 ### createGroupHeader
-creating group header and required elements
+Creating group header and required elements.
 
 ```php
 public SepaDoc::createGroupHeader(string $strName) : string
 
 ```
-
+The method returns a generated unique identifier that can be used to assign it to
+the data elements that were used to generate the transactions contained in this file.
+This ID is also used by the receiving bank institute to avoid double processing.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `strName` | **string**  | name to use in header |
+| `strName` | **string**  | name (initiator of the transactions) |
 
 **Return Type:** *string*
 
@@ -115,7 +98,7 @@ created unique id for document
 
 ---
 ### getCtrlSum
-Total value of valid transactions
+Total value of valid transactions.
 
 ```php
 public SepaDoc::getCtrlSum() : float
@@ -132,7 +115,7 @@ public SepaDoc::getCtrlSum() : float
 
 ---
 ### getId
-Return the ID (may be internal generated).
+Return the internal generated ID.
 
 ```php
 public SepaDoc::getId() : string
@@ -149,7 +132,7 @@ public SepaDoc::getId() : string
 
 ---
 ### getInvalidCount
-count of invalid transactions
+Get the count of invalid transactions passed.
 
 ```php
 public SepaDoc::getInvalidCount() : int
@@ -166,7 +149,7 @@ public SepaDoc::getInvalidCount() : int
 
 ---
 ### getTxCount
-Count of valid transactions
+Count of valid transactions.
 
 ```php
 public SepaDoc::getTxCount() : int
@@ -199,28 +182,19 @@ public SepaDoc::getType() : string
 [[go to top]](#sepadoc)
 
 ---
-### incInvalidCount
-increments count of invalid transactions
-
-```php
-public SepaDoc::incInvalidCount() : void
-
-```
-
-
-
-
-[[go to top]](#sepadoc)
-
----
 ### output
-Outputs generated SEPA document (XML - File).
+Outputs the generated SEPA document as XML-File.
 
 ```php
 public SepaDoc::output(string $strName, string $strTarget = 'attachment') : void
 
 ```
-Set the HTTP header and echo the generated content.
+Set the HTTP header and echo the generated content. <br/>
+> - To save the XML file direct anywhere on the server, use the `DOMDocument::save()` method.<br/>
+> - To save the XML file in a database use the `DOMDocument::saveXML()` method.<br/>
+
+The target should always be 'attachment' (default). For test purposes you can change it
+to 'inline' to display the XML inside of the browser rather than save it to a file.
 
 **Parameters:**
 
