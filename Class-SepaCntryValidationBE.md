@@ -14,7 +14,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 </tbody></table>
 
 #### IBAN format
-<b> CCpp bbbk kkkk kkPP </b>
+#### ` CCpp bbbk kkkk kkPP `
 <table><tbody>
 <tr><td>   CC     </td><td> ISO Country Code </td></tr>
 <tr><td>   pp     </td><td> 2 digits IBAN checksum </td></tr>
@@ -73,7 +73,7 @@ In Belgium there are two different formats for the CI, depending on whether the 
 has an 'Enterprise' number or not
 
 #### 1. When the Creditor has an 'Enterprise Number'
-<b> CCpp ZZZ nnnnnnnnnn </b>
+#### ` CCpp ZZZ nnnnnnnnnn `
 <table><tbody>
 <tr><td>   C     </td><td> ISO Country Code </td></tr>
 <tr><td>   p     </td><td> 2 digits IBAN checksum </td></tr>
@@ -90,7 +90,7 @@ number by the company).
 </i>
 
 #### 2. When the Creditor does not have an 'Enterprise Number'
-<b> CCpp ZZZ bbbDnnnnnnnnn </b>
+#### ` CCpp ZZZ bbbDnnnnnnnnn `
 <table><tbody>
 <tr><td>   C     </td><td> ISO Country Code </td></tr>
 <tr><td>   p     </td><td> 2 digits IBAN checksum </td></tr>

@@ -14,7 +14,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 </tbody></table>
 
 #### IBAN format
-<b> CCpp bbbb bsss sskk kkkk kkkk kPP </b>
+#### ` CCpp bbbb bsss sskk kkkk kkkk kPP `
 <table><tbody>
 <tr><td>   CC     </td><td> ISO Country Code </td></tr>
 <tr><td>   pp     </td><td> 2 digits IBAN checksum </td></tr>
@@ -33,7 +33,7 @@ Length: 27
  part of CI consists of 6 alphanumeric characters, based on
  hexadecimal classification.
 
-<b> CCpp ZZZ xxxxxx </b>
+#### ` CCpp ZZZ xxxxxx `
 <table><tbody>
 <tr><td>   C      </td><td> ISO Country Code </td></tr>
 <tr><td>   p      </td><td> 2 digits IBAN checksum </td></tr>

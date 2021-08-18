@@ -14,7 +14,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 </tbody></table>
 
 #### IBAN format
-<b> CCpp Kbbb bbss sssk kkkk kkkk kkk </b>
+#### ` CCpp Kbbb bbss sssk kkkk kkkk kkk `
 <table><tbody>
 <tr><td>   CC     </td><td> ISO Country Code </td></tr>
 <tr><td>   pp     </td><td> 2 digits IBAN checksum </td></tr>
@@ -27,7 +27,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 Length: 27
 
 #### CI format
-<b> CCpp ZZZ nnnnnnnnnnnnnnnn </b>
+#### ` CCpp ZZZ nnnnnnnnnnnnnnnn `
 <table><tbody>
 <tr><td>   C      </td><td> ISO Country Code </td></tr>
 <tr><td>   p      </td><td> 2 digits IBAN checksum </td></tr>

@@ -14,7 +14,7 @@ Parent class:    **[\SKien\Sepa\CntryValidation\SepaCntryValidationBase](.
 </tbody></table>
 
 #### IBAN format
-<b> CCpp bbbb bsss sskk kkkk kkkk kPP </b>
+#### ` CCpp bbbb bsss sskk kkkk kkkk kPP `
 <table><tbody>
 <tr><td>   CC     </td><td> ISO Country Code </td></tr>
 <tr><td>   pp     </td><td> 2 digits IBAN checksum </td></tr>
@@ -30,7 +30,7 @@ Length: 22
  the SDD Schemes, based on the format set out in the SDD Scheme Rulebooks
  and Implementation Guides. Called the UK SEPA CI it is structured as follows:
 
-<b> CCpp ZZZ sssbbbbuuuuuuccccccccccccccc </b>
+#### ` CCpp ZZZ sssbbbbuuuuuuccccccccccccccc `
 <table><tbody>
 <tr><td>   C      </td><td> ISO Country Code </td></tr>
 <tr><td>   p      </td><td> 2 digits IBAN checksum </td></tr>
