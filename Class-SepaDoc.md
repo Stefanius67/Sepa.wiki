@@ -54,7 +54,7 @@ Add payment instruction info (PII) to the document.
 public SepaDoc::addPaymentInstructionInfo(\SKien\Sepa\SepaPmtInf $oPmtInf) : int
 
 ```
-PII is the base element to add transactions to SEPA document.
+PII is the base element to add transactions to the SEPA document.
 > One SEPA document may contains multiple PII.
 
 **Parameters:**
@@ -65,7 +65,7 @@ PII is the base element to add transactions to SEPA document.
 
 **Return Type:** *int*
 
-
+Sepa::OK or error code from SepaPmtInf::validate()
 
 **See Also:**
 - [\SKien\Sepa\SepaPmtInf](Class-SepaPmtInf)

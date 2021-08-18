@@ -8,7 +8,7 @@ Full name:     **\SKien\Sepa\SepaPmtInf**
 #### Usage:
 1. Create a instance of this class and set all properties using the `SepaPmtInf::setXXX()` methods
    or `SepaPmtInf::fromArray()`.
-2. Attach the instance to the `SepaDoc` usinf the `SepaDoc::addPaymentInstructionInfo()` method.
+2. Attach the instance to the `SepaDoc` using the `SepaDoc::addPaymentInstructionInfo()` method.
 3. Generate the desired transactions (`new SepaTxInf()`) and assign them to this payment info instance.
 
 
@@ -37,7 +37,6 @@ Full name:     **\SKien\Sepa\SepaPmtInf**
 | [setName](#setname) |Set full name (lastname, firstname; company name; ...).|
 | [setSeqType](#setseqtype) |Set sequence type (Sepa::FRST, Sepa::SEQ_RECURRENT, Sepa::SEQ_ONE_OFF, Sepa::SEQ_FINAL).|
 | [setTxCountNode](#settxcountnode) |Set the xml node containing transactions count.|
-| [validate](#validate) |Validate the object.|
 
 ## Methods
 
@@ -77,7 +76,7 @@ The PPI <b>must</b> be attached to the SepaDoc <b>before</b> the first transakti
 
 **Return Type:** *int*
 
-Sepa::OK or error code
+Sepa::OK or error code from SepaTxInf::validate()
 
 [[go to top]](#sepapmtinf)
 
@@ -126,13 +125,13 @@ Example array:
   ];
 ```
 The array does not have to contain all of the properties. The missing properties
-can be set later using the respective setXXX method.
+can be set later using the respective `setXXX()` method.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `aProperties` | **string[]**  |  |
+| `aProperties` | **string[]**  | see description |
 
 
 [[go to top]](#sepapmtinf)
@@ -386,23 +385,6 @@ public SepaPmtInf::setTxCountNode(\DOMElement $xmlNode) : void
 |-----------|------|-------------|
 | `xmlNode` | **\DOMElement**  |  |
 
-
-[[go to top]](#sepapmtinf)
-
----
-### validate
-Validate the object.
-
-```php
-public SepaPmtInf::validate() : int
-
-```
-Call `errorMsg()` to get coresponding text message.
-
-
-**Return Type:** *int*
-
-errorcode
 
 [[go to top]](#sepapmtinf)
 

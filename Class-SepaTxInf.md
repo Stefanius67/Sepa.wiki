@@ -5,7 +5,7 @@ Full name:     **\SKien\Sepa\SepaTxInf**
 
 ### Class representing a transaction.
 
-The class can be used for both - CreditTransferTx and DirectDebitTx.
+The class can be used for both transaction types - Sepa::CDD or Sepa::CCT.
 
 Mandatory properties:
 - Name
@@ -53,7 +53,6 @@ only mandatory for CDD:
 | [setPaymentId](#setpaymentid) |Set the payment id (only CDD).|
 | [setUltimateName](#setultimatename) |Set ultimate debitor name (optional - information purpose only)|
 | [setValue](#setvalue) |Set the value (amount) of the transaction.|
-| [validate](#validate) |Validate the object.|
 
 ## Methods
 
@@ -123,13 +122,13 @@ Example array:
   ];
 ```
 The array does not have to contain all of the properties. Mandatory properties
-can be set later using the respective setXXX method, optional ones can be left out.
+can be set later using the respective `setXXX()` method, optional ones can be left out.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
-| `aProperties` | **string[]**  |  |
+| `aProperties` | **string[]**  | see description |
 
 
 [[go to top]](#sepatxinf)
@@ -471,23 +470,6 @@ public SepaTxInf::setValue(float $dblValue) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `dblValue` | **float**  |  |
-
-
-[[go to top]](#sepatxinf)
-
----
-### validate
-Validate the object.
-
-```php
-public SepaTxInf::validate() : int
-
-```
-
-
-
-**Return Type:** *int*
-
 
 
 [[go to top]](#sepatxinf)
