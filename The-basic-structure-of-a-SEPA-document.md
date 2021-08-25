@@ -19,7 +19,8 @@ Set of characteristics that applies to the debit(CCT)/credit(CDD) side of the pa
 - The name of the debtor/creditor reference party.
 - IBAN and BIC.
 - The number of transactions the block contains and a controt sum (generated internaly).
-- *optional*: A category purpose code (if all payments for block belongs to same purpose). See [Category Pupose Codes](./Category-Pupose-Codes) for more information.
+- *optional*: A category purpose code (if all payments for block belongs to same purpose).  
+  See [Category Pupose Codes](./Category-Pupose-Codes) for more information.
 
 particularities for CDD
 - The Creditor Scheme Identification (CI)
