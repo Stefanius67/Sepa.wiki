@@ -1,5 +1,6 @@
   * [Home](./Home)
     * [The basic structure of a SEPA document](./The-basic-structure-of-a-SEPA-document)
+      * [Category Pupose Codes](./Category-Pupose-Codes)
     * [Participating countries](./Participating-countries)
     * [Countries currently supported](./Countries-currently-supported)
       * [Add additional countries](./Countries-currently-supported#specify-additional-country-validations)
