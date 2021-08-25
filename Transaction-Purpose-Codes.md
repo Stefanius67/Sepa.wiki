@@ -1,4 +1,4 @@
-
+If used, the purpose in the transaction info must contain one of the folling codes defined in ISO 20022.
 
 <table>
 <tbody>
