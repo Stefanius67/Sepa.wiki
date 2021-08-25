@@ -319,7 +319,7 @@ The value must be a code from the external ISO 20022 category purpose code list.
 
 
 **See Also:**
-- <a target="_blank" href="./Categorie-Purpose-Codes">./Categorie-Purpose-Codes</a> 
+- <a target="_blank" href="./Category-Purpose-Codes">./Category-Purpose-Codes</a> 
 
 [[go to top]](#sepapmtinf)
 
