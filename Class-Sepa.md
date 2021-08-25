@@ -23,6 +23,9 @@ error messages.
 
 | Constant  | Description |
 |:---       |:---  |
+|<a name="v26">`V26`|Version 2.6 (2012: pain.001.002.03 / pain.008.002.02)|
+|<a name="v29">`V29`|Version 2.9 (2015: pain.001.003.03 / pain.008.003.02)|
+|<a name="v30">`V30`|Version 3.0 (2016: pain.001.001.03 / pain.008.001.02)|
 |<a name="cct">`CCT`|Credit Transfer Transaction|
 |<a name="cdd">`CDD`|Direct Debit Transaction|
 |<a name="id1">`ID1`|ID1 validation|
@@ -83,6 +86,7 @@ error messages.
 |:---  |:---         |
 | [addValidation](#addvalidation) |Add validation to the package.|
 | [errorMsg](#errormsg) |Message to the given errorcode for IBAN / BIC / CI validation errors.|
+| [getPainVersion](#getpainversion) |Get the pain version for requested SEPA version and -type.|
 | [init](#init) |Initializition of the package.|
 | [loadErrorMsg](#loaderrormsg) |Load error messages from JSON file.|
 | [setValidationLevel](#setvalidationlevel) |Set the validation level.|
@@ -126,6 +130,29 @@ public static Sepa::errorMsg(int $iError) : string
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `iError` | **int**  | the errorcode |
+
+**Return Type:** *string*
+
+
+
+[[go to top]](#sepa)
+
+---
+### getPainVersion
+Get the pain version for requested SEPA version and -type.
+
+```php
+public static Sepa::getPainVersion(string $strType, string $strSepaVersion = Sepa::V30) : string
+
+```
+The pain version is needed to bind the SEPA XML document to the correct namespace and XSD schema.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strType` | **string**  |  |
+| `strSepaVersion` | **string**  |  |
 
 **Return Type:** *string*
 
@@ -215,7 +242,8 @@ public static Sepa::validateBIC(string& $strBIC) : int
 
 ```
 If the passed value contains any leading/trailing or formating spaces, they all
-will be removed.
+will be removed. If a 8-digit BIC is passed, it will be expanded to 11 digits using
+'XXX'.
 
 **Parameters:**
 

@@ -7,6 +7,7 @@
 
 | Class | Description |
 |---    |---          |
+| [SclDirectory](./Class-SclDirectory) | This class represents the SCL directory provided by the &#039;Deutsche Bundesbank&#039;.|
 | [Sepa](./Class-Sepa) | Package to create sepa-xml File.|
 | [SepaDoc](./Class-SepaDoc) | Main class to create a Sepa-Document.|
 | [SepaPmtInf](./Class-SepaPmtInf) | Class representing Payment Instruction Info (PII).|

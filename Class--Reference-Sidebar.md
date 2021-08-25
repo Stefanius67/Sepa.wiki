@@ -4,6 +4,7 @@
     * \SKien\Sepa
 
       * Classes
+        * [SclDirectory](./Class-SclDirectory)
         * [Sepa](./Class-Sepa)
         * [SepaDoc](./Class-SepaDoc)
         * [SepaPmtInf](./Class-SepaPmtInf)

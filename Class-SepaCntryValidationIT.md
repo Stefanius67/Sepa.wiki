@@ -95,7 +95,9 @@ the participating countries for SEPA.
 
 **Return Type:** *int*
 
-OK ( 0 ) or errorcode
+Sepa::OK or errorcode<ul>
+<li><b> Sepa::ERR_BIC_INVALID        </b>  invalid BIC </li>
+<li><b> Sepa::ERR_BIC_INVALID_CNTRY  </b>  invalid country code </li></ul>
 
 [[go to top]](#sepacntryvalidationit)
 
@@ -124,7 +126,7 @@ NOTE: the CBC is not taken into account when calculating the checksum!
 
 **Return Type:** *int*
 
-OK ( 0 ) or errorcode<ul>
+Sepa::OK or errorcode<ul>
 <li><b> Sepa::ERR_CI_INVALID_CNTRY   </b>  invalid country code </li>
 <li><b> Sepa::ERR_CI_INVALID_LENGTH  </b>  invalid length </li>
 <li><b> Sepa::ERR_CI_INVALID_SIGN    </b>  CI contains invalid sign(s) </li>
@@ -156,7 +158,7 @@ public SepaCntryValidationBase::validateIBAN(string $strIBAN) : int
 
 **Return Type:** *int*
 
-OK ( 0 ) or errorcode <ul>
+Sepa::OK or errorcode <ul>
 <li><b> Sepa::ERR_IBAN_INVALID_CNTRY   </b>  invalid country code </li>
 <li><b> Sepa::ERR_IBAN_INVALID_LENGTH  </b>  invalid length </li>
 <li><b> Sepa::ERR_IBAN_INVALID_SIGN    </b>  IBAN contains invalid sign(s) </li>

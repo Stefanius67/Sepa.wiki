@@ -24,14 +24,17 @@ Full name:     **\SKien\Sepa\SepaPmtInf**
 | [errorMsg](#errormsg) |Get the error message for given error code.|
 | [fromArray](#fromarray) |Set properties through associative array.|
 | [getBIC](#getbic) |Get BIC.|
+| [getCategoryPurpose](#getcategorypurpose) |Get the payment instruction category purpose|
 | [getCI](#getci) |Get CI (Creditor Scheme Identification).|
-| [getCollectionDate](#getcollectiondate) |Get the collection date.|
+| [getCollExecDate](#getcollexecdate) |Get the collection date.|
 | [getIBAN](#getiban) |Get IBAN.|
 | [getId](#getid) |Return the internal unique ID.|
 | [getName](#getname) |Get full name (lastname, firstname; company name; ...).|
 | [getSeqType](#getseqtype) |Get sequence type (Sepa::FRST, Sepa::SEQ_RECURRENT, Sepa::SEQ_ONE_OFF, Sepa::SEQ_FINAL).|
 | [setBIC](#setbic) |Set BIC.|
-| [setCI](#setci) |Sset CI (Creditor Scheme Identification).|
+| [setCategoryPurpose](#setcategorypurpose) |Set the payment instruction category purpose.|
+| [setCI](#setci) |Set CI (Creditor Scheme Identification).|
+| [setCollExecDate](#setcollexecdate) |Set the requested collection/execution date.|
 | [setCtrlSumNode](#setctrlsumnode) |Set the xml node containing control sum.|
 | [setIBAN](#setiban) |Set IBAN.|
 | [setName](#setname) |Set full name (lastname, firstname; company name; ...).|
@@ -122,6 +125,7 @@ Example array:
       'strIBAN' => '<IBAN>',
       'strBIC' => '<BIC>',
       'strSeqType' => Sepa::SEQ_xxx,
+      'strCollExecDate' => 'setCollExecDate',
   ];
 ```
 The array does not have to contain all of the properties. The missing properties
@@ -154,6 +158,23 @@ public SepaPmtInf::getBIC() : string
 [[go to top]](#sepapmtinf)
 
 ---
+### getCategoryPurpose
+Get the payment instruction category purpose
+
+```php
+public SepaPmtInf::getCategoryPurpose() : string
+
+```
+
+
+
+**Return Type:** *string*
+
+
+
+[[go to top]](#sepapmtinf)
+
+---
 ### getCI
 Get CI (Creditor Scheme Identification).
 
@@ -171,15 +192,20 @@ public SepaPmtInf::getCI() : string
 [[go to top]](#sepapmtinf)
 
 ---
-### getCollectionDate
+### getCollExecDate
 Get the collection date.
 
 ```php
-public SepaPmtInf::getCollectionDate() : string
+public SepaPmtInf::getCollExecDate(string $type) : string
 
 ```
 
 
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `type` | **string**  |  |
 
 **Return Type:** *string*
 
@@ -275,8 +301,31 @@ public SepaPmtInf::setBIC(string $strBIC) : void
 [[go to top]](#sepapmtinf)
 
 ---
+### setCategoryPurpose
+Set the payment instruction category purpose.
+
+```php
+public SepaPmtInf::setCategoryPurpose(string $strCategoryPurpose) : void
+
+```
+The value must be a code from the external ISO 20022 category purpose code list.
+> <b>Note:</b> This value will not be validated!
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strCategoryPurpose` | **string**  |  |
+
+
+**See Also:**
+- <a target="_blank" href="./Categorie-Purpose-Codes">./Categorie-Purpose-Codes</a> 
+
+[[go to top]](#sepapmtinf)
+
+---
 ### setCI
-Sset CI (Creditor Scheme Identification).
+Set CI (Creditor Scheme Identification).
 
 ```php
 public SepaPmtInf::setCI(string $strCI) : void
@@ -289,6 +338,25 @@ public SepaPmtInf::setCI(string $strCI) : void
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `strCI` | **string**  |  |
+
+
+[[go to top]](#sepapmtinf)
+
+---
+### setCollExecDate
+Set the requested collection/execution date.
+
+```php
+public SepaPmtInf::setCollExecDate(mixed $date) : void
+
+```
+If no date set, the next possible date for execution/collection is calculated.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `date` | **mixed**  | may be string (format YYYY-MM-DD), int (unixtimestamp) or DateTime - object |
 
 
 [[go to top]](#sepapmtinf)

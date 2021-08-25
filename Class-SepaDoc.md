@@ -31,7 +31,7 @@ Full name:     **\SKien\Sepa\SepaDoc**
 Creating a SEPA document.
 
 ```php
-public SepaDoc::__construct(string $type)
+public SepaDoc::__construct(string $type, string $strSepaVersion = Sepa::V30)
 ```
 A single SEPA document can only hold one type of transactions: <ul>
 <li> Credit Transfer Transaction (Sepa::CCT) </li>
@@ -42,6 +42,7 @@ A single SEPA document can only hold one type of transactions: <ul>
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `type` | **string**  | type of transaction |
+| `strSepaVersion` | **string**  |  |
 
 
 [[go to top]](#sepadoc)
@@ -77,22 +78,24 @@ Sepa::OK or error code from SepaPmtInf::validate()
 Creating group header and required elements.
 
 ```php
-public SepaDoc::createGroupHeader(string $strName) : string
+public SepaDoc::createGroupHeader(string $strName, string $id = null) : string
 
 ```
-The method returns a generated unique identifier that can be used to assign it to
-the data elements that were used to generate the transactions contained in this file.
-This ID is also used by the receiving bank institute to avoid double processing.
+If no `id` i spassed, a unique identifier is internaly generated. This id
+can be used to assign it to the data elements that were used to generate the
+transactions contained in this file.
+This ID is used by the receiving bank institute to avoid double processing.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `strName` | **string**  | name (initiator of the transactions) |
+| `id` | **string**  | unique id for the document (if null, id will be generated) |
 
 **Return Type:** *string*
 
-created unique id for document
+the (possibly created) id for the document
 
 [[go to top]](#sepadoc)
 
