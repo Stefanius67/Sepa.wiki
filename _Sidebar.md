@@ -1,5 +1,6 @@
   * [Home](./Home)
     * [The basic structure of a SEPA document](./The-basic-structure-of-a-SEPA-document)
+    * [Participating countries](./Participating-countries)
     * [Countries currently supported](./Countries-currently-supported)
       * [Add additional countries](./Countries-currently-supported#specify-additional-country-validations)
   * [SEPA XML Generator Reference](./Class--Reference)
