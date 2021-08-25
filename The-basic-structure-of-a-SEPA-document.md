@@ -19,17 +19,39 @@ Set of characteristics that applies to the debit(CCT)/credit(CDD) side of the pa
 - The name of the debtor/creditor reference party.
 - IBAN and BIC.
 - The number of transactions the block contains and a controt sum (generated internaly).
+- *optional*: A category purpose code (if all payments for block belongs to same purpose). See [Category Pupose Codes](./Category-Pupose-Codes) for more information.
 
-for CDD additional informations needed:
+particularities for CDD
 - The Creditor Scheme Identification (CI)
 - The requested collection date.
   > Banks are not obliged to process order data that was submitted more than 15 calendar days BEFORE the due date.
-- The sequence type (FRST, RCUR, OOFF, FNAL).
-  > As of November 20, 2016, the distinction between first and subsequent direct debits no longer applies. Therefore it is also allowed to mark an 
-    initial debit (FRST) with RCUR.
+- The sequence type. One of following codes:
+  <table><tbody>
+    <tr>
+      <td>FRST</td>
+      <td>First collection of a direct debit in which the mandate (direct debit authorization) given by the payer (debtor) is used for regular direct
+          debits instructed by the payee.</td>
+    </tr>
+    <tr>
+      <td>RCUR</td>
+      <td>Follow-up direct debit in which the mandate (direct debit) issued by the payer (debtor) is used for regular direct debits instructed by the 
+          payee. As of November 20, 2016, the distinction between first and subsequent direct debits no longer applies. An initial direct debit can 
+          therefore also be marked as an RCUR.<br/>
+          The german banking industry recommends using the RCUR sequence type for first-time direct debits.</td>
+    </tr>
+    <tr>
+      <td>FNAL</td>
+      <td>Last direct debit.</td>
+    </tr>
+    <tr>
+      <td>OOFF</td>
+      <td>One-time direct debit. The consent given by the payment (debtor) was given for a single direct debit.</td>
+    </tr>
+  </tbody></table>
 
 particularities for CCT
-- The rquested execution date for the payment.
+- The requested execution date for the payment.
 
+**If the collection/execution date is not set, the soonest possible date is calculated.**
 
 
