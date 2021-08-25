@@ -55,4 +55,11 @@ particularities for CCT
 
 **If the collection/execution date is not set, the soonest possible date is calculated.**
 
+## Transaction Info
+
+
+
+
+- See [Transaction Purpose Codes](./Transaction-Purpose-Codes)
+
 
