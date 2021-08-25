@@ -17,8 +17,3 @@ To invoke some SEPA transaction the participants needs:
 - Valid bank account (Name of financial institute, IBAN, BIC)
 - CI (**C**reditor Scheme **I**dentification)
 
-### Participating countries
-> A total of 32 European countries participate in SEPA. In addition to the 27 EU countries, the three countries of the rest of the European Economic Area (EEA) as well as Switzerland and Monaco also participate in SEPA.
-**SEPA payments can only be processed in euros.** The SEPA procedure cannot be used for payments in other currencies. A foreign transfer is still required here.
-This makes it very clear that SEPA is only made in EURO to the 32 countries. In the 32 countries, the seat of the house bank of the debtors / creditors is decisive.
-
