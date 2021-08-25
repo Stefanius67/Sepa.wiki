@@ -1,6 +1,6 @@
   * [Home](./Home)
     * [The basic structure of a SEPA document](./The-basic-structure-of-a-SEPA-document)
-      * [Category Pupose Codes](./Category-Pupose-Codes)
+      * [Category Purpose Codes](./Category-Purpose-Codes)
       * [Transaction Purpose Codes](./Transaction-Purpose-Codes)
     * [Participating countries](./Participating-countries)
     * [Countries currently supported](./Countries-currently-supported)
