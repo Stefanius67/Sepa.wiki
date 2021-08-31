@@ -145,7 +145,8 @@ Get the pain version for requested SEPA version and -type.
 public static Sepa::getPainVersion(string $strType, string $strSepaVersion = Sepa::V30) : string
 
 ```
-The pain version is needed to bind the SEPA XML document to the correct namespace and XSD schema.
+The pain version is needed to bind the SEPA XML document to the correct namespace and
+can be used to validate any sepa document against the corrresponding XSD schema.
 
 **Parameters:**
 
