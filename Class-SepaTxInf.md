@@ -468,7 +468,7 @@ The purpose is an optional value!
 If set, only ISO 20022 codes of the ExternalPurpose1Code list are allowed.
 Referr to the actual list that is available in worksheet '11-Purpose 'of the Excel
 file provided in the download at
-https://www.iso20022.org/catalogue-messages/additional-content-messages/external-code-sets
+[www.iso20022.org](https://www.iso20022.org/catalogue-messages/additional-content-messages/external-code-sets)
 > <b>Attention:</b>
 > There is no validation whether in this module nor through the provided XSD schemas for
 this value. To avoid rejection of your data, you have to take care for valid values on your own.
@@ -479,6 +479,9 @@ this value. To avoid rejection of your data, you have to take care for valid val
 |-----------|------|-------------|
 | `strPurpose` | **string**  |  |
 
+
+**See Also:**
+- <a target="_blank" href="./Transaction-Purpose-Codes">./Transaction-Purpose-Codes</a> 
 
 [[go to top]](#sepatxinf)
 

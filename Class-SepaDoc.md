@@ -36,13 +36,16 @@ public SepaDoc::__construct(string $type, string $strSepaVersion = Sepa::V30)
 A single SEPA document can only hold one type of transactions: <ul>
 <li> Credit Transfer Transaction (Sepa::CCT) </li>
 <li> Direct Debit Transaction (Sepa::CDD) </li></ul>
+The Sepa version in which the file is to be created depends primarily on the
+requirements of the bank to which the created file is to be submitted. It is
+recommended to use the latest version supported by the institute.
 
 **Parameters:**
 
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `type` | **string**  | type of transaction |
-| `strSepaVersion` | **string**  |  |
+| `strSepaVersion` | **string**  | Sepa version to use (Sepa::V26, Sepa::V29, Sepa::V30) |
 
 
 [[go to top]](#sepadoc)
