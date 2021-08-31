@@ -41,6 +41,7 @@ only mandatory for CDD:
 | [getMandateId](#getmandateid) |Get the mandate identification.|
 | [getName](#getname) |Get the full name (lastname, firstname; company name; ...).|
 | [getPaymentId](#getpaymentid) |Get the payment id.|
+| [getPurpose](#getpurpose) |Get the purpose.|
 | [getType](#gettype) |Return the transaction type.|
 | [getUltimateName](#getultimatename) |Get the ultimate debitor name.|
 | [getValue](#getvalue) |Get the value of the transaction.|
@@ -51,6 +52,7 @@ only mandatory for CDD:
 | [setMandateId](#setmandateid) |Set the mandate identification (only CDD).|
 | [setName](#setname) |Set full name (lastname, firstname; company name; ...).|
 | [setPaymentId](#setpaymentid) |Set the payment id (only CDD).|
+| [setPurpose](#setpurpose) |Set the purpose.|
 | [setUltimateName](#setultimatename) |Set ultimate debitor name (optional - information purpose only)|
 | [setValue](#setvalue) |Set the value (amount) of the transaction.|
 
@@ -118,6 +120,7 @@ Example array:
       'strDescription' => '<Description>',
       'strUltimateName' => '<UltimateName>',
       'strPaymentId' => '<PaymentId>',
+      'strPurpose' => 'setPurpose',
       'dblValue' => 123.4,
   ];
 ```
@@ -244,6 +247,23 @@ public SepaTxInf::getPaymentId() : string
 
 ```
 This ID can be created internaly.
+
+
+**Return Type:** *string*
+
+
+
+[[go to top]](#sepatxinf)
+
+---
+### getPurpose
+Get the purpose.
+
+```php
+public SepaTxInf::getPurpose() : string
+
+```
+
 
 
 **Return Type:** *string*
@@ -432,6 +452,32 @@ If no payment ID set, an unique ID is created internaly.
 | Parameter | Type | Description |
 |-----------|------|-------------|
 | `strPaymentId` | **string**  |  |
+
+
+[[go to top]](#sepatxinf)
+
+---
+### setPurpose
+Set the purpose.
+
+```php
+public SepaTxInf::setPurpose(string $strPurpose) : void
+
+```
+The purpose is an optional value!
+If set, only ISO 20022 codes of the ExternalPurpose1Code list are allowed.
+Referr to the actual list that is available in worksheet '11-Purpose 'of the Excel
+file provided in the download at
+https://www.iso20022.org/catalogue-messages/additional-content-messages/external-code-sets
+> <b>Attention:</b>
+> There is no validation whether in this module nor through the provided XSD schemas for
+this value. To avoid rejection of your data, you have to take care for valid values on your own.
+
+**Parameters:**
+
+| Parameter | Type | Description |
+|-----------|------|-------------|
+| `strPurpose` | **string**  |  |
 
 
 [[go to top]](#sepatxinf)
