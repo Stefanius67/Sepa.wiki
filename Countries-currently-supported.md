@@ -1,6 +1,6 @@
 This package is designed to support the validation of multiple countries.
 
-So far following countries are supported:
+So far following countries are implemented:
 - Austria
 - Belgium
 - Estonia
